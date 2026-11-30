@@ -1,0 +1,9 @@
+out/
+bin/
+*.class
+.gradle/
+build/
+local.properties
+.idea/
+.env
+*.zip

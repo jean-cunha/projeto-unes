@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — Área do Aluno UNES</title>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<div class="pagina-login">
+  <aside class="login-foto">
+    <a href="index.html"><img src="img/logo-unes-branca.png" alt="UNES Universidade — voltar ao site" width="120" height="56"></a>
+    <div class="chamada-login">
+      <h1>Sua vida acadêmica em um só lugar.</h1>
+      <p>Notas, médias, frequência e histórico — os mesmos dados lançados pelos professores e pela secretaria.</p>
+    </div>
+    <p class="rodape-login" style="font-size:.88rem;opacity:.75">Esqueceu a senha? Procure a secretaria acadêmica no térreo.</p>
+  </aside>
+
+  <main class="login-area">
+    <form class="login-form" id="form" novalidate>
+      <span class="rotulo">Área do Aluno</span>
+      <h2>Entrar</h2>
+      <p class="sub">Use o usuário e a senha fornecidos pela secretaria.</p>
+
+      <div id="mensagem" class="aviso oculto" role="alert"></div>
+
+      <label class="campo">
+        <span>Usuário (RA)</span>
+        <input id="login" name="login" autocomplete="username" required autofocus>
+      </label>
+      <label class="campo">
+        <span>Senha</span>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="botao botao-marinho" id="entrar" type="submit">Entrar</button>
+
+      <a class="voltar" href="index.html">← Voltar para o site</a>
+    </form>
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  const form = document.getElementById("form");
+  const msg = document.getElementById("mensagem");
+  const botao = document.getElementById("entrar");
+
+  function mostrar(texto, tipo) {
+    msg.textContent = texto;
+    msg.className = "aviso " + (tipo === "ok" ? "aviso-ok" : "aviso-erro");
+  }
+
+  // Já está logado? Vai direto para o painel.
+  if (Sessao.token()) window.location.replace("aluno.html");
+  const params = new URLSearchParams(location.search);
+  if (params.has("expirou")) mostrar("Sua sessão expirou. Entre novamente.");
+  if (params.has("saiu")) mostrar("Você saiu da Área do Aluno.", "ok");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const login = document.getElementById("login").value.trim();
+    const senha = document.getElementById("senha").value;
+    if (!login || !senha) { mostrar("Informe usuário e senha."); return; }
+
+    botao.disabled = true;
+    botao.textContent = "Entrando…";
+    try {
+      const r = await api("/api/login", { metodo: "POST", corpo: { login, senha } });
+      Sessao.salvar(r.token, r.nome);
+      window.location.replace("aluno.html");
+    } catch (erro) {
+      mostrar(erro.message);
+      document.getElementById("senha").value = "";
+      botao.disabled = false;
+      botao.textContent = "Entrar";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="azul">#FF1F2E5E</color>
+    <color name="azul_escuro">#FF16214A</color>
+    <color name="azul_claro">#FFEEF1FA</color>
+    <color name="lavanda">#FF6279B5</color>
+    <color name="lavanda_clara">#FFA0B0E2</color>
+    <color name="fundo">#FFF7F8FB</color>
+    <color name="branco">#FFFFFFFF</color>
+    <color name="texto">#FF161D36</color>
+    <color name="suave">#FF646B85</color>
+    <color name="borda">#FFDDE2EE</color>
+    <color name="trilho">#FFE9ECF4</color>
+    <color name="verde">#FF1E7A4F</color>
+    <color name="verde_fundo">#FFE4F3EA</color>
+    <color name="vermelho">#FFB3261E</color>
+    <color name="vermelho_fundo">#FFFBE9E7</color>
+</resources>
