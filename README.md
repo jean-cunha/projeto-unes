@@ -108,3 +108,29 @@ Hoje o banco é `localhost` com `root/123456` (no `Conexao.java`). Para o site f
 
 A API lê a porta da variável `PORT` e o segredo do token de `UNES_TOKEN_SEGREDO` (mínimo de 32 caracteres), que é o padrão de serviços como o Railway.
 O InfinityFree **não serve**: ele só roda PHP e não deixa o desktop acessar o banco dele.
+
+
+---
+
+## Versão online (pasta `portal/`): Node.js + Supabase + Vercel
+
+A pasta `portal/` é a versão publicada na internet. Ela tem o mesmo site e as mesmas regras da API Java
+(RN07, LGPD, bloqueio de tentativas, auditoria), mas escrita em Node.js para rodar na Vercel e usando
+PostgreSQL (Supabase). O app desktop em Java continua usando o MySQL local.
+
+- `portal/public/`: o site (igual ao `unes-main/web`).
+- `portal/api/[...rota].js` e `portal/lib/`: a API.
+- `portal/banco/schema.sql` e `dados_teste.sql`: esquema e dados de teste em PostgreSQL.
+
+Variáveis de ambiente na Vercel: `DATABASE_URL` (string de conexão do Supabase, pooler porta 6543) e
+`UNES_TOKEN_SEGREDO` (texto aleatório com 32 caracteres ou mais).
+
+Criar as tabelas no Supabase (uma vez):
+
+    cd portal && npm install
+    DATABASE_URL="postgresql://..." npm run db:init
+
+Testar na sua máquina com um PostgreSQL local:
+
+    DATABASE_URL="postgresql://postgres:senha@localhost:5432/unes" PGSSL=disable \
+    UNES_TOKEN_SEGREDO="um-segredo-com-pelo-menos-32-caracteres" npm run dev

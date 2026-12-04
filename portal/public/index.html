@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNES — Tecnologia, gestão e inovação</title>
+  <meta name="description" content="UNES: ensino superior em tecnologia, gestão e inovação. Acesse a Área do Aluno para consultar notas e frequência.">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fontes/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="#inicio"><img src="img/logo-unes.png" alt="UNES Universidade" width="99" height="46"></a>
+    <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu">
+      <a href="#sobre">A UNES</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#predio">O prédio</a>
+      <a href="#contato">Contato</a>
+      <a class="botao botao-marinho" href="login.html">Área do Aluno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-texto">
+        <span class="rotulo">Ensino superior</span>
+        <h1>Tecnologia, gestão e inovação perto do mercado.</h1>
+        <p>Proposta pedagógica moderna, laboratórios equipados e parcerias com empresas para quem quer sair pronto para trabalhar com tecnologia.</p>
+        <div class="hero-acoes">
+          <a class="botao botao-branco" href="#cursos">Ver cursos</a>
+          <a class="botao botao-contorno" href="login.html">Área do Aluno</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <div class="container">
+      <div><b>4</b><span>andares de estrutura</span></div>
+      <div><b>4</b><span>laboratórios de informática</span></div>
+      <div><b>131</b><span>computadores em rede</span></div>
+      <div><b>100%</b><span>do prédio com Wi-Fi</span></div>
+    </div>
+  </div>
+
+  <!-- ================================================= A UNES -->
+  <section class="secao" id="sobre">
+    <div class="container">
+      <div class="sobre">
+        <div class="historia">
+          <span class="rotulo">A UNES</span>
+          <h2>Nascemos para ampliar o acesso a um ensino superior de qualidade.</h2>
+          <p>Desde os primeiros anos, a UNES adotou uma proposta pedagógica alinhada às demandas do mercado e às mudanças da tecnologia.</p>
+          <p>Com o tempo vieram novos cursos, projetos acadêmicos, atividades de extensão e parcerias com empresas e instituições — aproximando a sala de aula do mundo profissional.</p>
+        </div>
+        <div>
+          <div class="declaracao">
+            <h3>Missão</h3>
+            <p>Promover educação superior de qualidade, formando profissionais competentes, éticos e inovadores, capazes de atuar de forma crítica e responsável no desenvolvimento tecnológico e social.</p>
+          </div>
+          <div class="declaracao">
+            <h3>Visão</h3>
+            <p>Ser referência no ensino superior, especialmente em tecnologia e inovação, pela excelência acadêmica, pelo compromisso social e pela formação integral dos estudantes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="valores">
+        <article><h3>Ética e responsabilidade</h3><p>Integridade em todas as relações acadêmicas e profissionais.</p></article>
+        <article><h3>Inovação</h3><p>Novas tecnologias, metodologias e soluções criativas.</p></article>
+        <article><h3>Qualidade no ensino</h3><p>Excelência nos processos de ensino e aprendizagem.</p></article>
+        <article><h3>Inclusão e diversidade</h3><p>Valorizar as diferenças e promover igualdade de oportunidades.</p></article>
+        <article><h3>Compromisso social</h3><p>Contribuir com a sociedade por meio do conhecimento.</p></article>
+        <article><h3>Aprendizagem contínua</h3><p>Atualização constante ao longo de toda a vida profissional.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= CURSOS -->
+  <section class="secao secao-papel" id="cursos">
+    <div class="container">
+      <span class="rotulo">Graduação</span>
+      <h2>Cursos</h2>
+      <p class="intro">Cursos ofertados atualmente. A lista vem direto do sistema acadêmico da secretaria.</p>
+      <div class="cursos" id="listaCursos">
+        <p class="carregando">Carregando cursos…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= O PRÉDIO -->
+  <section class="secao" id="predio">
+    <div class="container">
+      <span class="rotulo">Infraestrutura</span>
+      <h2>Conheça o prédio, andar por andar</h2>
+      <p class="intro">Rede estruturada com cabeamento Cat6, sala de servidores no térreo e pontos de acesso Wi-Fi em todos os andares.</p>
+
+      <div class="predio">
+        <div class="andares" role="tablist" aria-label="Andares">
+          <button role="tab" aria-selected="true" data-andar="terreo">
+            <b>Térreo</b><span>Secretaria, financeiro, sala dos professores, auditório e sala do servidor</span>
+          </button>
+          <button role="tab" aria-selected="false" data-andar="andar1">
+            <b>1º andar</b><span>Laboratórios I a IV, sala de redes, salas multiuso e salas de aula</span>
+          </button>
+          <button role="tab" aria-selected="false" data-andar="andar2">
+            <b>2º andar</b><span>Coordenação e salas de aula</span>
+          </button>
+          <button role="tab" aria-selected="false" data-andar="andar3">
+            <b>3º andar</b><span>Sala dos alunos, refeitório e pátio</span>
+          </button>
+        </div>
+        <figure class="planta" style="margin:0">
+          <img id="planta" src="img/planta-terreo.png" alt="Planta baixa do térreo da UNES" width="999" height="1258">
+          <figcaption id="legendaPlanta">Planta baixa — térreo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= PORTAL -->
+  <section class="portal-faixa">
+    <svg class="trilhas" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="#a0b0e2" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-width="12">
+        <path d="M60 300V170L40 150V94"/><path d="M120 300V62"/><path d="M180 300V150l20-20v-28"/>
+        <path d="M250 300V200l-20-20v-38"/><path d="M320 300V112"/>
+      </g>
+      <g stroke-width="9">
+        <circle cx="40" cy="80" r="13"/><circle cx="120" cy="48" r="13"/><circle cx="200" cy="88" r="13"/>
+        <circle cx="230" cy="128" r="13"/><circle cx="320" cy="98" r="13"/>
+      </g>
+    </svg>
+    <div class="container">
+      <div>
+        <h2>Área do Aluno, no site e no celular</h2>
+        <p>Entre com o usuário e a senha fornecidos pela secretaria e acompanhe sua vida acadêmica em tempo real.</p>
+        <ul>
+          <li>Notas por avaliação</li><li>Média e frequência</li><li>Chamada aula a aula</li><li>Histórico</li><li>App Android</li>
+        </ul>
+      </div>
+      <a class="botao botao-branco" href="login.html">Entrar na Área do Aluno</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="contato">
+  <div class="container">
+    <div>
+      <img src="img/logo-unes-branca.png" alt="UNES Universidade" width="112" height="52">
+      <p>Ensino superior em tecnologia, gestão e inovação.</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a href="mailto:secretaria@unes.edu.br">secretaria@unes.edu.br</a>
+      <span>Secretaria acadêmica — térreo</span>
+    </div>
+    <div>
+      <h4>Acesso rápido</h4>
+      <a href="login.html">Área do Aluno</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#predio">O prédio</a>
+    </div>
+    <div class="credito">© <span id="ano"></span> UNES Universidade · projeto acadêmico</div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // ---- menu no celular
+  const menu = document.getElementById("menu");
+  const menuBotao = document.getElementById("menuBotao");
+  menuBotao.addEventListener("click", () => menuBotao.setAttribute("aria-expanded", menu.classList.toggle("aberto")));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("aberto")));
+
+  // ---- plantas por andar
+  const NOMES = { terreo: "térreo", andar1: "1º andar", andar2: "2º andar", andar3: "3º andar" };
+  document.querySelectorAll("[data-andar]").forEach(botao => {
+    botao.addEventListener("click", () => {
+      document.querySelectorAll("[data-andar]").forEach(b => b.setAttribute("aria-selected", b === botao));
+      const andar = botao.dataset.andar;
+      const img = document.getElementById("planta");
+      img.src = "img/planta-" + andar + ".png";
+      img.alt = "Planta baixa do " + NOMES[andar] + " da UNES";
+      document.getElementById("legendaPlanta").textContent = "Planta baixa — " + NOMES[andar];
+    });
+  });
+
+  // ---- cursos vindos do banco (GET /api/cursos)
+  const MODALIDADE = { PRESENCIAL: "Presencial", EAD: "EAD", HIBRIDO: "Híbrido" };
+  const lista = document.getElementById("listaCursos");
+  api("/api/cursos").then(cursos => {
+    lista.innerHTML = cursos.length ? cursos.map(c => `
+      <article class="curso">
+        <h3>${esc(c.nome)}</h3>
+        <div><small>Duração</small><span>${esc(c.semestres)} semestres</span></div>
+        <div><small>Carga horária</small><span>${esc(Number(c.cargaHoraria).toLocaleString("pt-BR"))} h</span></div>
+        <span class="modalidade">${esc(MODALIDADE[c.modalidade] || c.modalidade)}</span>
+      </article>`).join("")
+      : '<p class="vazio">Nenhum curso com inscrições abertas no momento.</p>';
+  }).catch(() => { lista.innerHTML = '<p class="vazio">Não foi possível carregar os cursos agora.</p>'; });
+</script>
+</body>
+</html>
