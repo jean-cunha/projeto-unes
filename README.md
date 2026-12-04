@@ -119,7 +119,7 @@ A pasta `portal/` é a versão publicada na internet. Ela tem o mesmo site e as 
 PostgreSQL (Supabase). O app desktop em Java continua usando o MySQL local.
 
 - `portal/public/`: o site (igual ao `unes-main/web`).
-- `portal/api/[...rota].js` e `portal/lib/`: a API.
+- `portal/api/index.js` e `portal/lib/`: a API.
 - `portal/banco/schema.sql` e `dados_teste.sql`: esquema e dados de teste em PostgreSQL.
 
 Variáveis de ambiente na Vercel: `DATABASE_URL` (string de conexão do Supabase, pooler porta 6543) e

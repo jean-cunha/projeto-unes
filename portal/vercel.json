@@ -1,4 +1,5 @@
 {
+  "rewrites": [{ "source": "/api/:rota*", "destination": "/api/index?rota=:rota*" }],
   "headers": [
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },

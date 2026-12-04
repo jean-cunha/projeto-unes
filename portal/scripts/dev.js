@@ -1,8 +1,8 @@
-// Servidor local para testar: site (public/) + API (api/[...rota].js) em http://localhost:3000
+// Servidor local para testar: site (public/) + API (api/index.js) em http://localhost:3000
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
-const handler = require("../api/[...rota].js");
+const handler = require("../api/index.js");
 const PUB = path.join(__dirname, "..", "public");
 const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".png": "image/png",
   ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".json": "application/json" };
