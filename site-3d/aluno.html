@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel — Portal do Aluno UNES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..1000&display=swap">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/api.js"></script>
+  <script>if (!Sessao.token()) window.location.replace("login.html");</script>
+</head>
+<body class="painel-corpo">
+
+<header class="topo">
+  <div class="container">
+    <a class="logo" href="index.html"><img src="img/logo-unes.png" alt="UNES Universidade" width="99" height="46"></a>
+    <span class="area">Área do Aluno</span>
+    <div class="usuario">
+      <span id="nomeTopo"></span>
+      <button class="botao botao-linha" id="sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main class="container painel">
+  <div class="saudacao">
+    <h1 id="ola">Olá!</h1>
+    <p id="subtitulo">Carregando suas informações…</p>
+  </div>
+  <div class="abas" role="tablist">
+    <button role="tab" aria-selected="true" data-aba="semestre">Semestre atual</button>
+    <button role="tab" aria-selected="false" data-aba="historico">Histórico</button>
+    <button role="tab" aria-selected="false" data-aba="dados">Meus dados</button>
+  </div>
+
+  <div id="erroGeral" class="aviso aviso-erro oculto" role="alert"></div>
+
+  <!-- ===================================================== SEMESTRE -->
+  <section id="aba-semestre">
+    <div class="resumo">
+      <div><small>Disciplinas</small><b id="rDisc">—</b></div>
+      <div><small>Média parcial</small><b id="rMedia">—</b></div>
+      <div><small>Frequência geral</small><b id="rFreq">—</b></div>
+      <div><small>Faltas no semestre</small><b id="rFaltas">—</b></div>
+    </div>
+    <div class="disciplinas" id="disciplinas">
+      <p class="carregando">Carregando…</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== HISTÓRICO -->
+  <section id="aba-historico" class="oculto">
+    <div>
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead><tr><th>Período</th><th>Disciplina</th><th>Turma</th><th class="num">Média</th><th class="num">Frequência</th><th>Situação</th></tr></thead>
+          <tbody id="historico"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== DADOS -->
+  <section id="aba-dados" class="oculto">
+    <div class="cartao">
+      <div class="dados-aluno" id="dadosAluno"></div>
+    </div>
+
+    <h2 class="titulo-bloco">Trocar senha</h2>
+    <form class="cartao form-senha" id="formSenha" novalidate>
+      <div id="msgSenha" class="aviso oculto" role="alert"></div>
+      <label class="campo"><span>Senha atual</span><input type="password" id="senhaAtual" autocomplete="current-password"></label>
+      <label class="campo"><span>Nova senha (mín. 6 caracteres)</span><input type="password" id="senhaNova" autocomplete="new-password"></label>
+      <label class="campo"><span>Repita a nova senha</span><input type="password" id="senhaConfirma" autocomplete="new-password"></label>
+      <button class="botao botao-marinho" id="btSenha" type="submit">Salvar nova senha</button>
+    </form>
+  </section>
+</main>
+
+<script src="js/aluno.js"></script>
+</body>
+</html>

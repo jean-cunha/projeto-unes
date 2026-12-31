@@ -1,14 +1,37 @@
-# UNES: portal, Área do Aluno e app Android
+# UNES: projeto de curso
 
-Extensão do sistema acadêmico da UNES (faculdade fictícia): site institucional, Área do Aluno na web, app Android e o sistema desktop da secretaria. Trabalho acadêmico.
+Projeto acadêmico completo para a UNES, uma faculdade **fictícia**: a rede e a infraestrutura do prédio, o sistema acadêmico, a Área do Aluno e um modelo 3D do campus feito a partir das plantas.
+
+![Página inicial com o prédio em 3D](docs/imagens/site-3d.jpg)
 
 ## O que há no repositório
 
 | Pasta | Conteúdo |
 |---|---|
+| `site-3d/` | Site com o prédio em 3D, para girar, separar por andar e percorrer por dentro |
+| `portal/` | Versão online do site e da API: Node.js, PostgreSQL (Supabase), Vercel |
 | `unes-main/` | Desktop Swing, API do portal em Java puro (`api/`), site (`web/`) e SQL do MySQL (`banco/`) |
 | `unes-app/` | App Android do aluno |
-| `portal/` | Versão online do site e da API: Node.js, PostgreSQL (Supabase), Vercel |
+| `docs/` | [Requisitos, projeto de rede, plantas e diagramas](docs/README.md) |
+| `ferramentas/` | Medidor de cabos sobre a planta baixa, usado no projeto de rede |
+
+## Modelo 3D
+
+As 133 paredes vêm das medidas das plantas baixas. No tour dá para escolher o andar e a vista, mudar a hora do dia, separar os pavimentos, mostrar rede e câmeras e caminhar pelos ambientes.
+
+![Tour 3D](docs/imagens/tour-3d.jpg)
+
+Para abrir, sirva a pasta por HTTP (abrir o arquivo direto não funciona) e acesse `http://localhost:8000`:
+
+```bash
+python3 -m http.server 8000 -d site-3d
+```
+
+Precisa de internet para carregar o Three.js. Sem a API, a Área do Aluno entra em modo demonstração, com dados fictícios: RA `2026001`, senha `unes2026`.
+
+A primeira versão do modelo foi gerada com o Gemini e depois evoluída com o Claude.
+
+## Como os sistemas se ligam
 
 ```
 Desktop Swing ──JDBC──────────────┐

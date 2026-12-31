@@ -1,0 +1,134 @@
+﻿ID;Andar;Localizacao;Tipologia;Eixo;X1 (m);Z1 (m);X2 (m);Z2 (m);Comprimento (m);Altura (m);Espessura (m);Area 1 Face (m2);Area 2 Faces (m2);Volume (m3)
+A0-P01;Térreo;"Divisória Banheiro Esquerdo / Ala Oeste";"Divisória Interna";Horizontal (X);0,000;2,577;10,923;2,577;10,92;3,20;0,091;34,94;69,89;3,180
+A0-P02;Térreo;"Divisória Banheiro Direito / Hall";"Divisória Interna";Horizontal (X);12,063;2,577;17,330;2,577;5,27;3,20;0,091;16,86;33,73;1,535
+A0-P03;Térreo;"Divisória Hall / Escada Norte";"Divisória Interna";Horizontal (X);18,447;2,577;19,291;2,577;0,84;3,20;0,091;2,69;5,38;0,245
+A0-P04;Térreo;"Fachada Norte — Banheiros";"Fachada Externa";Horizontal (X);0,000;0,000;18,675;0,000;18,68;3,20;0,091;59,78;119,55;5,440
+A0-P05;Térreo;"Fachada Oeste — Banheiro Esquerdo";"Fachada Externa";Vertical (Z);0,000;0,000;0,000;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A0-P06;Térreo;"Divisória entre Banheiros";"Divisória Interna";Vertical (Z);12,154;0,000;12,154;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A0-P07;Térreo;"Fachada Leste — Banheiro Direito / Poço";"Fachada Externa";Vertical (Z);18,675;0,000;18,675;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A0-P08;Térreo;"Fachada Sul Elevador / Acesso Escada";"Fachada Externa";Horizontal (X);22,301;2,577;22,734;2,577;0,43;3,20;0,091;1,38;2,75;0,125
+A0-P09;Térreo;"Fachada Oeste — Sala dos Professores";"Fachada Externa";Vertical (Z);0,000;2,577;0,000;10,740;8,16;3,20;0,091;26,11;52,22;2,376
+A0-P10;Térreo;"Divisória Sala dos Professores / Financeiro";"Divisória Interna";Horizontal (X);0,000;10,740;10,535;10,740;10,53;3,20;0,091;33,70;67,39;3,066
+A0-P11;Térreo;"Parede Oeste do Corredor Central";"Divisória Interna";Vertical (Z);10,535;2,622;10,535;9,509;6,89;3,20;0,091;22,05;44,10;2,006
+A0-P12;Térreo;"Parede Oeste do Corredor Central";"Divisória Interna";Vertical (Z);10,535;10,626;10,535;13,841;3,22;3,20;0,091;10,30;20,61;0,938
+A0-P13;Térreo;"Parede Oeste do Corredor Central";"Divisória Interna";Vertical (Z);10,535;14,959;10,535;15,392;0,43;3,20;0,091;1,38;2,75;0,125
+A0-P14;Térreo;"Divisória Norte — Depósito / Escada";"Divisória Interna";Horizontal (X);11,766;3,694;19,451;3,694;7,68;3,20;0,091;24,58;49,15;2,236
+A0-P15;Térreo;"Parede Oeste — Depósito & Servidor";"Divisória Interna";Vertical (Z);11,766;3,694;11,766;9,463;5,77;3,20;0,091;18,46;36,93;1,680
+A0-P16;Térreo;"Junta Estrutural Corredor / Servidor";"Divisória Interna";Horizontal (X);11,721;10,615;11,812;10,615;0,09;3,20;0,068;0,29;0,58;0,020
+A0-P17;Térreo;"Divisória Sala do Servidor / Auditório";"Divisória Interna";Horizontal (X);11,766;10,649;19,451;10,649;7,68;3,20;0,091;24,58;49,15;2,236
+A0-P18;Térreo;"Divisória Depósito / Sala do Servidor";"Divisória Interna";Horizontal (X);11,766;7,320;17,946;7,320;6,18;3,20;0,091;19,78;39,55;1,800
+A0-P19;Térreo;"Divisória Depósito / Sala do Servidor";"Divisória Interna";Horizontal (X);19,086;7,320;19,451;7,320;0,36;3,20;0,091;1,15;2,30;0,105
+A0-P20;Térreo;"Fachada Leste — Depósito / Servidor / Escada";"Fachada Externa";Vertical (Z);19,451;3,694;19,451;10,740;7,05;3,20;0,091;22,56;45,12;2,053
+A0-P21;Térreo;"Fachada Oeste — Financeiro / Secretaria";"Fachada Externa";Vertical (Z);1,300;10,740;1,300;23,578;12,84;3,20;0,091;41,09;82,18;3,739
+A0-P22;Térreo;"Divisória Financeiro / Secretaria";"Divisória Interna";Horizontal (X);1,300;15,392;2,075;15,392;0,78;3,20;0,091;2,50;4,99;0,227
+A0-P23;Térreo;"Divisória Financeiro / Secretaria";"Divisória Interna";Horizontal (X);3,192;15,392;10,535;15,392;7,34;3,20;0,091;23,49;46,98;2,137
+A0-P24;Térreo;"Divisória Secretaria / Hall Sul";"Divisória Interna";Horizontal (X);1,300;21,663;1,573;21,663;0,27;3,20;0,091;0,86;1,73;0,079
+A0-P25;Térreo;"Divisória Secretaria / Hall Sul";"Divisória Interna";Horizontal (X);2,873;21,663;10,056;21,663;7,18;3,20;0,091;22,98;45,95;2,091
+A0-P26;Térreo;"Parede Leste — Secretaria / Corredor";"Divisória Interna";Vertical (Z);10,056;15,392;10,056;21,663;6,27;3,20;0,091;20,06;40,13;1,826
+A0-P27;Térreo;"Fachada Sul — Térreo (Hall / Auditório)";"Fachada Externa";Horizontal (X);1,300;23,578;22,301;23,578;21,00;3,20;0,091;67,20;134,40;6,115
+A0-P28;Térreo;"Parede Oeste — Depósito & Servidor";"Divisória Interna";Vertical (Z);11,812;10,740;11,812;17,535;6,80;3,20;0,091;21,76;43,52;1,980
+A0-P29;Térreo;"Parede Oeste — Depósito & Servidor";"Divisória Interna";Vertical (Z);11,812;18,881;11,812;23,578;4,70;3,20;0,091;15,04;30,08;1,369
+A0-P30;Térreo;"Divisória Sala do Servidor / Auditório";"Divisória Interna";Horizontal (X);11,812;10,740;19,519;10,740;7,71;3,20;0,091;24,67;49,34;2,245
+A0-P31;Térreo;"Fachada Leste — Auditório (Extensão)";"Fachada Externa";Vertical (Z);22,301;9,463;22,301;23,578;14,11;3,20;0,091;45,15;90,30;4,109
+A0-P32;Térreo;"Núcleo Elevador — Parede Oeste";"Núcleo Elevador";Vertical (Z);19,006;-0,023;19,006;2,577;2,60;3,20;0,342;8,32;16,64;2,845
+A0-P33;Térreo;"Núcleo Elevador — Parede Norte";"Núcleo Elevador";Horizontal (X);19,177;0,148;22,734;0,148;3,56;3,20;0,342;11,39;22,78;3,896
+A0-P34;Térreo;"Núcleo Elevador — Parede Leste";"Núcleo Elevador";Vertical (Z);22,563;0,319;22,563;2,577;2,26;3,20;0,342;7,23;14,46;2,473
+A1-P01;1º Andar;"Divisória Banheiro Esquerdo / Ala Oeste";"Divisória Interna";Horizontal (X);0,000;2,577;10,923;2,577;10,92;3,20;0,091;34,94;69,89;3,180
+A1-P02;1º Andar;"Divisória Banheiro Direito / Hall";"Divisória Interna";Horizontal (X);12,063;2,577;17,330;2,577;5,27;3,20;0,091;16,86;33,73;1,535
+A1-P03;1º Andar;"Divisória Hall / Escada Norte";"Divisória Interna";Horizontal (X);18,447;2,577;19,291;2,577;0,84;3,20;0,091;2,69;5,38;0,245
+A1-P04;1º Andar;"Fachada Norte — Banheiros";"Fachada Externa";Horizontal (X);0,000;0,000;18,675;0,000;18,68;3,20;0,091;59,78;119,55;5,440
+A1-P05;1º Andar;"Fachada Oeste — Banheiro Esquerdo";"Fachada Externa";Vertical (Z);0,000;0,000;0,000;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A1-P06;1º Andar;"Divisória entre Banheiros";"Divisória Interna";Vertical (Z);12,154;0,000;12,154;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A1-P07;1º Andar;"Fachada Leste — Banheiro Direito / Poço";"Fachada Externa";Vertical (Z);18,675;0,000;18,675;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A1-P08;1º Andar;"Fachada Sul Elevador / Acesso Escada";"Fachada Externa";Horizontal (X);22,301;2,577;22,734;2,577;0,43;3,20;0,091;1,38;2,75;0,125
+A1-P09;1º Andar;"Fachada Oeste — Laboratórios I e II";"Fachada Externa";Vertical (Z);0,000;2,577;0,000;10,672;8,09;3,20;0,091;25,89;51,78;2,356
+A1-P10;1º Andar;"Recuo Fachada Oeste (Degrau 1,30 m)";"Fachada Externa";Horizontal (X);0,000;10,649;1,300;10,649;1,30;3,20;0,091;4,16;8,32;0,379
+A1-P11;1º Andar;"Fachada Oeste — Laboratórios III e IV";"Fachada Externa";Vertical (Z);1,300;10,649;1,300;19,405;8,76;3,20;0,091;28,03;56,06;2,551
+A1-P12;1º Andar;"Fachada Sul — Ala Oeste (Recuo)";"Fachada Externa";Horizontal (X);1,300;19,405;10,102;19,405;8,80;3,20;0,091;28,16;56,32;2,563
+A1-P13;1º Andar;"Fachada Oeste — Corredor Sul";"Fachada Externa";Vertical (Z);10,056;19,405;10,056;23,487;4,08;3,20;0,091;13,06;26,11;1,188
+A1-P14;1º Andar;"Fachada Sul — Corredor / Sala de Aula";"Fachada Externa";Horizontal (X);10,056;23,487;19,451;23,487;9,39;3,20;0,091;30,05;60,10;2,734
+A1-P15;1º Andar;"Fachada Leste — Ala Acadêmica";"Fachada Externa";Vertical (Z);19,451;3,648;19,451;23,487;19,84;3,20;0,091;63,49;126,98;5,777
+A1-P16;1º Andar;"Divisória Laboratório I / Laboratório II";"Divisória Interna";Horizontal (X);0,000;6,636;10,535;6,636;10,53;3,20;0,091;33,70;67,39;3,066
+A1-P17;1º Andar;"Divisória Laboratório II / Laboratório III";"Divisória Interna";Horizontal (X);1,300;10,717;10,535;10,717;9,24;3,20;0,091;29,57;59,14;2,691
+A1-P18;1º Andar;"Divisória Laboratório III / Laboratório IV";"Divisória Interna";Horizontal (X);1,300;15,301;10,535;15,301;9,24;3,20;0,091;29,57;59,14;2,691
+A1-P19;1º Andar;"Parede Corredor Oeste (Labs I–III)";"Divisória Interna";Vertical (Z);10,535;2,577;10,535;2,736;0,16;3,20;0,091;0,51;1,02;0,047
+A1-P20;1º Andar;"Parede Corredor Oeste (Labs I–III)";"Divisória Interna";Vertical (Z);10,535;3,420;10,535;6,727;3,31;3,20;0,091;10,59;21,18;0,964
+A1-P21;1º Andar;"Parede Corredor Oeste (Labs I–III)";"Divisória Interna";Vertical (Z);10,535;7,434;10,535;13,636;6,20;3,20;0,091;19,84;39,68;1,805
+A1-P22;1º Andar;"Parede Corredor Oeste (Labs I–III)";"Divisória Interna";Vertical (Z);10,535;14,913;10,535;15,301;0,39;3,20;0,091;1,25;2,50;0,114
+A1-P23;1º Andar;"Parede Corredor Oeste (Lab IV)";"Divisória Interna";Vertical (Z);10,102;15,301;10,102;17,832;2,53;3,20;0,091;8,10;16,19;0,737
+A1-P24;1º Andar;"Fachada Oeste — Corredor Sul";"Fachada Externa";Vertical (Z);10,102;19,132;10,102;19,405;0,27;3,20;0,091;0,86;1,73;0,079
+A1-P25;1º Andar;"Parede Corredor Leste (Multiuso / Redes / Aulas)";"Divisória Interna";Vertical (Z);11,743;3,648;11,743;6,316;2,67;3,20;0,091;8,54;17,09;0,778
+A1-P26;1º Andar;"Parede Corredor Leste (Multiuso / Redes / Aulas)";"Divisória Interna";Vertical (Z);11,743;7,046;11,743;9,874;2,83;3,20;0,091;9,06;18,11;0,824
+A1-P27;1º Andar;"Parede Corredor Leste (Multiuso / Redes / Aulas)";"Divisória Interna";Vertical (Z);11,743;10,581;11,743;13,773;3,19;3,20;0,091;10,21;20,42;0,929
+A1-P28;1º Andar;"Parede Corredor Leste (Multiuso / Redes / Aulas)";"Divisória Interna";Vertical (Z);11,743;15,004;11,743;18,561;3,56;3,20;0,091;11,39;22,78;1,037
+A1-P29;1º Andar;"Parede Corredor Leste (Multiuso / Redes / Aulas)";"Divisória Interna";Vertical (Z);11,743;19,702;11,743;20,089;0,39;3,20;0,091;1,25;2,50;0,114
+A1-P30;1º Andar;"Parede Corredor Leste (Multiuso / Redes / Aulas)";"Divisória Interna";Vertical (Z);11,743;21,229;11,743;23,487;2,26;3,20;0,091;7,23;14,46;0,658
+A1-P31;1º Andar;"Divisória Norte — Multiuso I / Escada";"Divisória Interna";Horizontal (X);11,743;3,648;19,451;3,648;7,71;3,20;0,091;24,67;49,34;2,245
+A1-P32;1º Andar;"Divisória Multiuso I / Multiuso II";"Divisória Interna";Horizontal (X);11,743;7,114;19,451;7,114;7,71;3,20;0,091;24,67;49,34;2,245
+A1-P33;1º Andar;"Divisória Laboratório II / Laboratório III";"Divisória Interna";Horizontal (X);11,743;10,649;19,451;10,649;7,71;3,20;0,091;24,67;49,34;2,245
+A1-P34;1º Andar;"Divisória Laboratório III / Laboratório IV";"Divisória Interna";Horizontal (X);11,743;15,369;19,451;15,369;7,71;3,20;0,091;24,67;49,34;2,245
+A1-P35;1º Andar;"Divisória Salas de Aula Leste";"Divisória Interna";Horizontal (X);11,743;19,884;19,451;19,884;7,71;3,20;0,091;24,67;49,34;2,245
+A1-P36;1º Andar;"Núcleo Elevador — Parede Oeste";"Núcleo Elevador";Vertical (Z);19,006;-0,023;19,006;2,577;2,60;3,20;0,342;8,32;16,64;2,845
+A1-P37;1º Andar;"Núcleo Elevador — Parede Norte";"Núcleo Elevador";Horizontal (X);19,177;0,148;22,734;0,148;3,56;3,20;0,342;11,39;22,78;3,896
+A1-P38;1º Andar;"Núcleo Elevador — Parede Leste";"Núcleo Elevador";Vertical (Z);22,563;0,319;22,563;2,577;2,26;3,20;0,342;7,23;14,46;2,473
+A2-P01;2º Andar;"Divisória Banheiro Esquerdo / Ala Oeste";"Divisória Interna";Horizontal (X);0,000;2,577;10,923;2,577;10,92;3,20;0,091;34,94;69,89;3,180
+A2-P02;2º Andar;"Divisória Banheiro Direito / Hall";"Divisória Interna";Horizontal (X);12,063;2,577;17,330;2,577;5,27;3,20;0,091;16,86;33,73;1,535
+A2-P03;2º Andar;"Divisória Hall / Escada Norte";"Divisória Interna";Horizontal (X);18,447;2,577;19,291;2,577;0,84;3,20;0,091;2,69;5,38;0,245
+A2-P04;2º Andar;"Fachada Norte — Banheiros";"Fachada Externa";Horizontal (X);0,000;0,000;18,675;0,000;18,68;3,20;0,091;59,78;119,55;5,440
+A2-P05;2º Andar;"Fachada Oeste — Banheiro Esquerdo";"Fachada Externa";Vertical (Z);0,000;0,000;0,000;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A2-P06;2º Andar;"Divisória entre Banheiros";"Divisória Interna";Vertical (Z);12,154;0,000;12,154;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A2-P07;2º Andar;"Fachada Leste — Banheiro Direito / Poço";"Fachada Externa";Vertical (Z);18,675;0,000;18,675;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A2-P08;2º Andar;"Fachada Sul Elevador / Acesso Escada";"Fachada Externa";Horizontal (X);22,301;2,577;22,734;2,577;0,43;3,20;0,091;1,38;2,75;0,125
+A2-P09;2º Andar;"Fachada Oeste — Sala da Coordenação";"Fachada Externa";Vertical (Z);0,000;2,577;0,000;10,672;8,09;3,20;0,091;25,89;51,78;2,356
+A2-P10;2º Andar;"Recuo Fachada Oeste (Degrau 1,30 m)";"Fachada Externa";Horizontal (X);0,000;10,649;1,300;10,649;1,30;3,20;0,091;4,16;8,32;0,379
+A2-P11;2º Andar;"Fachada Oeste — Salas de Aula Oeste";"Fachada Externa";Vertical (Z);1,300;10,649;1,300;19,337;8,69;3,20;0,091;27,81;55,62;2,531
+A2-P12;2º Andar;"Fachada Sul — Ala Oeste (Recuo)";"Fachada Externa";Horizontal (X);1,300;19,337;10,056;19,337;8,76;3,20;0,091;28,03;56,06;2,551
+A2-P13;2º Andar;"Fachada Oeste — Corredor Sul";"Fachada Externa";Vertical (Z);10,056;19,109;10,056;23,441;4,33;3,20;0,091;13,86;27,71;1,261
+A2-P14;2º Andar;"Parede Corredor Oeste (Aula Sul)";"Divisória Interna";Vertical (Z);10,056;15,255;10,056;17,969;2,71;3,20;0,091;8,67;17,34;0,789
+A2-P15;2º Andar;"Fachada Sul — Corredor / Sala de Aula";"Fachada Externa";Horizontal (X);10,056;23,441;19,451;23,441;9,39;3,20;0,091;30,05;60,10;2,734
+A2-P16;2º Andar;"Fachada Leste — Ala Acadêmica";"Fachada Externa";Vertical (Z);19,451;3,580;19,451;23,441;19,86;3,20;0,091;63,55;127,10;5,783
+A2-P17;2º Andar;"Divisória Coordenação / Sala de Aula";"Divisória Interna";Horizontal (X);1,300;10,649;10,535;10,649;9,24;3,20;0,091;29,57;59,14;2,691
+A2-P18;2º Andar;"Divisória Salas de Aula Oeste";"Divisória Interna";Horizontal (X);1,300;15,255;10,535;15,255;9,24;3,20;0,091;29,57;59,14;2,691
+A2-P19;2º Andar;"Parede Corredor Oeste (Coordenação / Aula)";"Divisória Interna";Vertical (Z);10,535;2,577;10,535;9,235;6,66;3,20;0,091;21,31;42,62;1,939
+A2-P20;2º Andar;"Parede Corredor Oeste (Coordenação / Aula)";"Divisória Interna";Vertical (Z);10,535;10,489;10,535;13,727;3,24;3,20;0,091;10,37;20,74;0,943
+A2-P21;2º Andar;"Parede Corredor Oeste (Coordenação / Aula)";"Divisória Interna";Vertical (Z);10,535;14,845;10,535;15,255;0,41;3,20;0,091;1,31;2,62;0,119
+A2-P22;2º Andar;"Divisória Norte — Sala de Aula / Escada";"Divisória Interna";Horizontal (X);11,743;3,580;11,971;3,580;0,23;3,20;0,091;0,74;1,47;0,067
+A2-P23;2º Andar;"Divisória Norte — Sala de Aula / Escada";"Divisória Interna";Horizontal (X);12,724;3,580;19,451;3,580;6,73;3,20;0,091;21,54;43,07;1,960
+A2-P24;2º Andar;"Divisória Coordenação / Sala de Aula";"Divisória Interna";Horizontal (X);11,743;10,603;19,451;10,603;7,71;3,20;0,091;24,67;49,34;2,245
+A2-P25;2º Andar;"Divisória Salas de Aula Oeste";"Divisória Interna";Horizontal (X);11,743;15,323;19,451;15,323;7,71;3,20;0,091;24,67;49,34;2,245
+A2-P26;2º Andar;"Divisória Salas de Aula Leste (Sul)";"Divisória Interna";Horizontal (X);11,743;19,861;19,451;19,861;7,71;3,20;0,091;24,67;49,34;2,245
+A2-P27;2º Andar;"Parede Corredor Leste (Salas de Aula)";"Divisória Interna";Vertical (Z);11,743;3,580;11,743;9,281;5,70;3,20;0,091;18,24;36,48;1,660
+A2-P28;2º Andar;"Parede Corredor Leste (Salas de Aula)";"Divisória Interna";Vertical (Z);11,743;10,489;11,743;14,092;3,60;3,20;0,091;11,52;23,04;1,048
+A2-P29;2º Andar;"Parede Corredor Leste (Salas de Aula)";"Divisória Interna";Vertical (Z);11,743;14,959;11,743;18,584;3,63;3,20;0,091;11,62;23,23;1,057
+A2-P30;2º Andar;"Parede Corredor Leste (Salas de Aula)";"Divisória Interna";Vertical (Z);11,743;19,565;11,743;20,044;0,48;3,20;0,091;1,54;3,07;0,140
+A2-P31;2º Andar;"Parede Corredor Leste (Salas de Aula)";"Divisória Interna";Vertical (Z);11,743;21,184;11,743;23,441;2,26;3,20;0,091;7,23;14,46;0,658
+A2-P32;2º Andar;"Núcleo Elevador — Parede Oeste";"Núcleo Elevador";Vertical (Z);19,006;-0,023;19,006;2,577;2,60;3,20;0,342;8,32;16,64;2,845
+A2-P33;2º Andar;"Núcleo Elevador — Parede Norte";"Núcleo Elevador";Horizontal (X);19,177;0,148;22,734;0,148;3,56;3,20;0,342;11,39;22,78;3,896
+A2-P34;2º Andar;"Núcleo Elevador — Parede Leste";"Núcleo Elevador";Vertical (Z);22,563;0,319;22,563;2,577;2,26;3,20;0,342;7,23;14,46;2,473
+A3-P01;3º Andar;"Divisória Banheiro Esquerdo / Ala Oeste";"Divisória Interna";Horizontal (X);0,000;2,577;10,923;2,577;10,92;3,20;0,091;34,94;69,89;3,180
+A3-P02;3º Andar;"Divisória Banheiro Direito / Hall";"Divisória Interna";Horizontal (X);12,063;2,577;17,330;2,577;5,27;3,20;0,091;16,86;33,73;1,535
+A3-P03;3º Andar;"Divisória Hall / Escada Norte";"Divisória Interna";Horizontal (X);18,447;2,577;19,291;2,577;0,84;3,20;0,091;2,69;5,38;0,245
+A3-P04;3º Andar;"Fachada Norte — Banheiros";"Fachada Externa";Horizontal (X);0,000;0,000;18,675;0,000;18,68;3,20;0,091;59,78;119,55;5,440
+A3-P05;3º Andar;"Fachada Oeste — Banheiro Esquerdo";"Fachada Externa";Vertical (Z);0,000;0,000;0,000;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A3-P06;3º Andar;"Divisória entre Banheiros";"Divisória Interna";Vertical (Z);12,154;0,000;12,154;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A3-P07;3º Andar;"Fachada Leste — Banheiro Direito / Poço";"Fachada Externa";Vertical (Z);18,675;0,000;18,675;2,577;2,58;3,20;0,091;8,26;16,51;0,751
+A3-P08;3º Andar;"Fachada Sul Elevador / Acesso Escada";"Fachada Externa";Horizontal (X);22,301;2,577;22,734;2,577;0,43;3,20;0,091;1,38;2,75;0,125
+A3-P09;3º Andar;"Fachada Oeste — Sala dos Alunos";"Fachada Externa";Vertical (Z);0,000;2,577;0,000;10,672;8,09;3,20;0,091;25,89;51,78;2,356
+A3-P10;3º Andar;"Recuo Fachada Oeste (Degrau 1,30 m)";"Fachada Externa";Horizontal (X);0,000;10,649;1,300;10,649;1,30;3,20;0,091;4,16;8,32;0,379
+A3-P11;3º Andar;"Parapeito Oeste — Pátio";"Parapeito Pátio";Vertical (Z);1,300;10,649;1,300;19,337;8,69;1,15;0,091;9,99;19,99;0,909
+A3-P12;3º Andar;"Parapeito Sul-Oeste — Pátio";"Parapeito Pátio";Horizontal (X);1,300;19,337;10,056;19,337;8,76;1,15;0,091;10,07;20,15;0,917
+A3-P13;3º Andar;"Parapeito Degrau Central — Pátio";"Parapeito Pátio";Vertical (Z);10,056;19,337;10,056;23,441;4,10;1,15;0,091;4,71;9,43;0,429
+A3-P14;3º Andar;"Parapeito Sul — Pátio";"Parapeito Pátio";Horizontal (X);10,056;23,441;19,451;23,441;9,39;1,15;0,091;10,80;21,60;0,983
+A3-P15a;3º Andar;"Fachada Leste — Refeitório";"Fachada Externa";Vertical (Z);19,451;3,580;19,451;10,603;7,02;3,20;0,091;22,46;44,93;2,044
+A3-P15b;3º Andar;"Parapeito Leste — Pátio";"Parapeito Pátio";Vertical (Z);19,451;10,603;19,451;23,441;12,84;1,15;0,091;14,77;29,53;1,344
+A3-P16;3º Andar;"Fachada Sul — Sala dos Alunos / Pátio";"Fachada Externa";Horizontal (X);1,300;10,603;10,535;10,603;9,24;3,20;0,091;29,57;59,14;2,691
+A3-P17;3º Andar;"Fachada Sul — Refeitório / Pátio";"Fachada Externa";Horizontal (X);11,743;10,603;19,451;10,603;7,71;3,20;0,091;24,67;49,34;2,245
+A3-P18;3º Andar;"Parede Corredor Oeste — Sala dos Alunos";"Divisória Interna";Vertical (Z);10,535;2,577;10,535;9,372;6,80;3,20;0,091;21,76;43,52;1,980
+A3-P19;3º Andar;"Parede Corredor Oeste — Sala dos Alunos";"Divisória Interna";Vertical (Z);10,535;10,489;10,535;10,603;0,11;3,20;0,091;0,35;0,70;0,032
+A3-P20;3º Andar;"Parede Corredor Leste — Refeitório";"Divisória Interna";Vertical (Z);11,743;3,580;11,743;9,372;5,79;3,20;0,091;18,53;37,06;1,686
+A3-P21;3º Andar;"Parede Corredor Leste — Refeitório";"Divisória Interna";Vertical (Z);11,743;10,489;11,743;10,603;0,11;3,20;0,091;0,35;0,70;0,032
+A3-P22;3º Andar;"Divisória Norte — Refeitório / Escada";"Divisória Interna";Horizontal (X);11,743;3,580;11,971;3,580;0,23;3,20;0,091;0,74;1,47;0,067
+A3-P23;3º Andar;"Divisória Norte — Refeitório / Escada";"Divisória Interna";Horizontal (X);12,724;3,580;19,451;3,580;6,73;3,20;0,091;21,54;43,07;1,960
+A3-P24;3º Andar;"Núcleo Elevador — Parede Oeste";"Núcleo Elevador";Vertical (Z);19,006;-0,023;19,006;2,577;2,60;3,20;0,342;8,32;16,64;2,845
+A3-P25;3º Andar;"Núcleo Elevador — Parede Norte";"Núcleo Elevador";Horizontal (X);19,177;0,148;22,734;0,148;3,56;3,20;0,342;11,39;22,78;3,896
+A3-P26;3º Andar;"Núcleo Elevador — Parede Leste";"Núcleo Elevador";Vertical (Z);22,563;0,319;22,563;2,577;2,26;3,20;0,342;7,23;14,46;2,473

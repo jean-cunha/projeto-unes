@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planejamento de Cabeamento · Planta Baixa</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #0b0b15;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app {
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            min-width: 900px;
+            background: #1a1a2e;
+        }
+
+        /* Painel esquerdo fixo */
+        .left-panel {
+            width: 280px;
+            background: #22223b;
+            color: #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            gap: 1rem;
+            overflow-y: auto;
+            box-shadow: 4px 0 12px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .left-panel button {
+            background: #2e2e4a;
+            border: none;
+            color: #f0f0f0;
+            padding: 0.5rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            border: 1px solid #3e3e5e;
+        }
+
+        .left-panel button:hover {
+            background: #3d3d66;
+        }
+
+        .btn-primary {
+            background: #2a5c8a !important;
+            border-color: #4a8ac0 !important;
+        }
+
+        .btn-primary:hover {
+            background: #3670a8 !important;
+        }
+
+        .btn-warning {
+            background: #b95f2a !important;
+            border-color: #e07c3e !important;
+        }
+
+        .btn-success {
+            background: #2d6a4f !important;
+            border-color: #409c7a !important;
+        }
+
+        .btn-danger {
+            background: #9d2a2a !important;
+            border-color: #c23b3b !important;
+        }
+
+        .scale-indicator {
+            background: #16162b;
+            padding: 0.5rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            text-align: center;
+            border-left: 4px solid #ffaa33;
+        }
+
+        .scale-indicator.defined {
+            border-left-color: #2ecc71;
+        }
+
+        /* Cabo ativo */
+        .active-cable-card {
+            background: #2a2a45;
+            border-radius: 8px;
+            padding: 0.8rem;
+            border: 2px solid #ffaa33;
+            box-shadow: 0 0 0 2px rgba(255,170,51,0.3);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cable-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .cable-item {
+            background: #1e1e36;
+            border-radius: 6px;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #3a3a5a;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+
+        .cable-item.active {
+            background: #33415c;
+            border: 2px solid #f0a500;
+            padding: calc(0.5rem - 1px);
+        }
+
+        .cable-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .cable-info {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cable-length {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-left: auto;
+            padding-right: 4px;
+        }
+
+        .cable-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .cable-actions button {
+            background: transparent;
+            border: none;
+            color: #ccc;
+            font-size: 1.1rem;
+            padding: 2px 4px;
+            min-width: auto;
+            border-radius: 4px;
+        }
+
+        .cable-actions button:hover {
+            background: #3a3a60;
+        }
+
+        .totals {
+            background: #16162b;
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            border-top: 2px solid #3e3e5e;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        hr {
+            border: 1px solid #33334e;
+            margin: 0.3rem 0;
+        }
+
+        /* painel direito canvas */
+        .right-panel {
+            flex: 1;
+            position: relative;
+            background: #12121c;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: default;
+        }
+
+        .canvas-placeholder {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            color: #aaa;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #resetViewBtn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: #2a2a44;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px black;
+            cursor: pointer;
+            z-index: 20;
+            border: 1px solid #5a5a8a;
+        }
+
+        /* Modal overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .modal-overlay.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #22223b;
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            min-width: 320px;
+            max-width: 500px;
+            box-shadow: 0 20px 40px black;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+        }
+
+        .modal-content input, .modal-content select {
+            width: 100%;
+            padding: 0.6rem;
+            margin: 0.5rem 0;
+            background: #16162b;
+            border: 1px solid #4a4a70;
+            color: white;
+            border-radius: 6px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .warning-text {
+            color: #ffaa33;
+            font-size: 0.9rem;
+        }
+
+        .banner {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2a2a44;
+            padding: 4px 16px;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.9rem;
+            border: 1px solid #f0a500;
+            z-index: 25;
+            pointer-events: none;
+        }
+
+        /* responsividade mínima */
+        @media (max-width: 899px) {
+            .app::after {
+                content: "⚠️ Recomendado uso em telas maiores (largura mínima 900px)";
+                position: fixed;
+                bottom: 10px;
+                left: 10px;
+                background: #c0392b;
+                color: white;
+                padding: 8px;
+                border-radius: 8px;
+                z-index: 9999;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <!-- PAINEL ESQUERDO -->
+    <div class="left-panel">
+        <button id="uploadBtn" class="btn-primary"><span>📁</span> Carregar Planta</button>
+        <button id="defineScaleBtn" class="btn-warning"><span>📐</span> Definir Escala</button>
+        <div id="scaleDisplay" class="scale-indicator">⚖️ Escala não definida</div>
+
+        <!-- CABO ATIVO -->
+        <div id="activeCablePanel">
+            <strong>🔌 CABO ATIVO</strong>
+            <div id="activeCableCard" class="active-cable-card" style="margin-top:6px;">
+                ⚠ Nenhum cabo selecionado
+            </div>
+        </div>
+
+        <!-- LISTA CABOS -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items:center;">
+                <strong>📦 TIPOS DE CABO</strong>
+                <button id="newCableBtn" class="btn-success" style="padding:0.3rem 0.8rem;">+ Novo</button>
+            </div>
+            <div id="cableListContainer" class="cable-list" style="margin-top:8px;">
+                <div style="color:#888; text-align:center; padding:1rem;">Nenhum cabo criado.</div>
+            </div>
+        </div>
+
+        <!-- TOTAIS -->
+        <div class="totals" id="totalsPanel">
+            <strong>📊 TOTAIS</strong>
+            <div id="totalsList" style="margin-top:8px;"></div>
+        </div>
+
+        <!-- AÇÕES -->
+        <div style="display: flex; flex-wrap: wrap; gap:5px; margin-top:5px;">
+            <button id="exportCsvBtn" style="flex:1;">📥 CSV</button>
+            <button id="exportPngBtn" style="flex:1;">🖼️ PNG</button>
+            <button id="clearAllBtn" class="btn-danger" style="flex:1;">🗑️ Limpar</button>
+        </div>
+
+        <!-- Botão modo medir (fixo inferior esquerdo) -->
+        <button id="toggleMeasureBtn" disabled style="margin-top:10px; background:#4a2e4a;" class="btn-warning">✏️ Modo Medir (bloqueado)</button>
+    </div>
+
+    <!-- PAINEL DIREITO (CANVAS) -->
+    <div class="right-panel">
+        <canvas id="mainCanvas"></canvas>
+        <div id="canvasPlaceholder" class="canvas-placeholder">🖼️ Carregue uma planta para começar</div>
+        <button id="resetViewBtn">⊙ Centralizar</button>
+        <div id="measureBanner" class="banner" style="display:none;"></div>
+        <div id="scaleBanner" class="banner" style="display:none; background:#aa4433;"></div>
+    </div>
+</div>
+
+<!-- MODAIS -->
+<div id="scaleModalOverlay" class="modal-overlay">
+    <div class="modal-content">
+        <h3>📏 Definir Escala</h3>
+        <p>Distância real entre os pontos:</p>
+        <input type="number" id="realDistance" step="0.001" min="0.001" value="1.00">
+        <select id="realUnit">
+            <option value="m">metros (m)</option>
+            <option value="cm">centímetros (cm)</option>
+        </select>
+        <div class="modal-actions">
+            <button id="cancelScaleBtn">Cancelar</button>
+            <button id="confirmScaleBtn" class="btn-primary">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<div id="cableModalOverlay" class="modal-overlay">
+    <div class="modal-content">
+        <h3 id="cableModalTitle">➕ Novo Cabo</h3>
+        <input type="text" id="cableNameInput" placeholder="Nome do cabo (max 30)" maxlength="30">
+        <div style="display:flex; gap:10px; align-items:center; margin:10px 0;">
+            <span>Cor:</span>
+            <input type="color" id="cableColorInput" value="#33ccff">
+        </div>
+        <div id="cableNameError" class="warning-text"></div>
+        <div class="modal-actions">
+            <button id="cancelCableBtn">Cancelar</button>
+            <button id="saveCableBtn" class="btn-primary">Salvar</button>
+        </div>
+    </div>
+</div>
+
+<div id="confirmModalOverlay" class="modal-overlay">
+    <div class="modal-content">
+        <h3>⚠️ Confirmar</h3>
+        <p id="confirmMessage"></p>
+        <div class="modal-actions">
+            <button id="confirmCancelBtn">Não</button>
+            <button id="confirmOkBtn" class="btn-danger">Sim</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ----------------------------------------------------------------------
+    // ESTADO GLOBAL
+    // ----------------------------------------------------------------------
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    let img = null;                           // HTMLImageElement
+    let imgNaturalWidth = 0, imgNaturalHeight = 0;
+
+    // Dados do projeto
+    let cables = [];                           // { id, name, color, segments: [{ id, x1,y1,x2,y2 }] }
+    let activeCableId = null;
+    let scaleDefined = false;
+    let metersPerPixel = 1;                    // só usado se scaleDefined = true
+
+    // View (zoom/pan)
+    let viewOffsetX = 0, viewOffsetY = 0, viewScale = 1.0;  // transforma imagem -> canvas
+
+    // Estados de interação
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+    let spacePressed = false;
+
+    // Medição
+    let measuringActive = false;                // modo medir ligado
+    let polylinePoints = [];                    // pontos em coordenadas imagem
+    let tempMouseCoords = null;                  // para linha fantasma
+    let snapCandidate = null;                    // { x, y, screenX, screenY }
+
+    // Definição de escala
+    let definingScale = false;
+    let scaleStep = 0;                           // 1=aguardando A, 2=aguardando B
+    let scalePointA = null, scalePointB = null;
+
+    // Histórico (undo/redo)
+    let historyPast = [];
+    let historyFuture = [];
+    let ignoreHistoryPush = false;
+
+    // Elementos DOM
+    const uploadBtn = document.getElementById('uploadBtn');
+    const defineScaleBtn = document.getElementById('defineScaleBtn');
+    const scaleDisplay = document.getElementById('scaleDisplay');
+    const activeCableCard = document.getElementById('activeCableCard');
+    const cableListContainer = document.getElementById('cableListContainer');
+    const totalsPanel = document.getElementById('totalsList');
+    const toggleMeasureBtn = document.getElementById('toggleMeasureBtn');
+    const measureBanner = document.getElementById('measureBanner');
+    const scaleBanner = document.getElementById('scaleBanner');
+    const canvasPlaceholder = document.getElementById('canvasPlaceholder');
+    const resetViewBtn = document.getElementById('resetViewBtn');
+
+    // Modais
+    const scaleModal = document.getElementById('scaleModalOverlay');
+    const cableModal = document.getElementById('cableModalOverlay');
+    const confirmModal = document.getElementById('confirmModalOverlay');
+    const confirmMessage = document.getElementById('confirmMessage');
+    let confirmCallback = null;
+
+    // Inputs modais
+    const realDistanceInput = document.getElementById('realDistance');
+    const realUnitSelect = document.getElementById('realUnit');
+    const cancelScaleBtn = document.getElementById('cancelScaleBtn');
+    const confirmScaleBtn = document.getElementById('confirmScaleBtn');
+    const cableNameInput = document.getElementById('cableNameInput');
+    const cableColorInput = document.getElementById('cableColorInput');
+    const cableNameError = document.getElementById('cableNameError');
+    const cancelCableBtn = document.getElementById('cancelCableBtn');
+    const saveCableBtn = document.getElementById('saveCableBtn');
+    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+    const confirmOkBtn = document.getElementById('confirmOkBtn');
+
+    // ----------------------------------------------------------------------
+    // FUNÇÕES DE AJUSTE DE CANVAS E RESIZE
+    // ----------------------------------------------------------------------
+    function resizeCanvas() {
+        const container = canvas.parentElement;
+        canvas.width = container.clientWidth;
+        canvas.height = container.clientHeight;
+        if (img) {
+            fitImageToCanvas();
+        } else {
+            canvasPlaceholder.style.display = 'flex';
+        }
+        draw();
+    }
+
+    function fitImageToCanvas() {
+        if (!img) return;
+        const w = img.naturalWidth;
+        const h = img.naturalHeight;
+        const canvasAspect = canvas.width / canvas.height;
+        const imgAspect = w / h;
+        if (imgAspect > canvasAspect) {
+            viewScale = canvas.width / w;
+            viewOffsetX = 0;
+            viewOffsetY = (canvas.height - h * viewScale) / 2;
+        } else {
+            viewScale = canvas.height / h;
+            viewOffsetX = (canvas.width - w * viewScale) / 2;
+            viewOffsetY = 0;
+        }
+        draw();
+    }
+
+    // Conversão coordenadas: screen (canvas pixels) -> imagem (px natural)
+    function screenToImage(sx, sy) {
+        return {
+            x: (sx - viewOffsetX) / viewScale,
+            y: (sy - viewOffsetY) / viewScale
+        };
+    }
+
+    // Imagem -> screen
+    function imageToScreen(ix, iy) {
+        return {
+            x: ix * viewScale + viewOffsetX,
+            y: iy * viewScale + viewOffsetY
+        };
+    }
+
+    // ----------------------------------------------------------------------
+    // DESENHO
+    // ----------------------------------------------------------------------
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!img) return;
+
+        // Desenha imagem
+        ctx.save();
+        ctx.setTransform(viewScale, 0, 0, viewScale, viewOffsetX, viewOffsetY);
+        ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight);
+        ctx.restore();
+
+        // Desenha todos os segmentos de cabos
+        ctx.save();
+        ctx.setTransform(viewScale, 0, 0, viewScale, viewOffsetX, viewOffsetY);
+        cables.forEach(cable => {
+            ctx.strokeStyle = cable.color;
+            ctx.fillStyle = cable.color;
+            ctx.lineWidth = 2 / viewScale; // compensa zoom para manter 2px na tela
+            ctx.shadowColor = 'rgba(0,0,0,0.4)';
+            ctx.shadowBlur = 2 / viewScale;
+            cable.segments.forEach(seg => {
+                // linha
+                ctx.beginPath();
+                ctx.moveTo(seg.x1, seg.y1);
+                ctx.lineTo(seg.x2, seg.y2);
+                ctx.stroke();
+
+                // círculos nas pontas
+                ctx.fillStyle = cable.color;
+                ctx.shadowBlur = 3 / viewScale;
+                ctx.beginPath(); ctx.arc(seg.x1, seg.y1, 3 / viewScale, 0, 2*Math.PI); ctx.fill();
+                ctx.beginPath(); ctx.arc(seg.x2, seg.y2, 3 / viewScale, 0, 2*Math.PI); ctx.fill();
+
+                // rótulo de distância (meio)
+                const mx = (seg.x1 + seg.x2) / 2;
+                const my = (seg.y1 + seg.y2) / 2;
+                const dist = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1) * metersPerPixel;
+                ctx.shadowBlur = 4 / viewScale;
+                ctx.font = `bold ${11 / viewScale}px 'Segoe UI'`;
+                ctx.fillStyle = cable.color + 'CC';
+                const text = dist.toFixed(2) + ' m';
+                const metrics = ctx.measureText(text);
+                const pad = 4 / viewScale;
+                ctx.fillRect(mx - metrics.width/2 - pad, my - 8 / viewScale, metrics.width + 2*pad, 16 / viewScale);
+                ctx.fillStyle = 'white';
+                ctx.fillText(text, mx - metrics.width/2, my + 4 / viewScale);
+            });
+        });
+        ctx.restore();
+
+        // Desenha elementos temporários (medição, escala)
+        if (measuringActive && polylinePoints.length > 0 && tempMouseCoords) {
+            ctx.save();
+            ctx.setTransform(viewScale, 0, 0, viewScale, viewOffsetX, viewOffsetY);
+            const activeCable = cables.find(c => c.id === activeCableId);
+            if (activeCable) {
+                ctx.strokeStyle = activeCable.color + '80';
+                ctx.lineWidth = 2 / viewScale;
+                ctx.setLineDash([5 / viewScale, 3 / viewScale]);
+                ctx.beginPath();
+                ctx.moveTo(polylinePoints[polylinePoints.length-1].x, polylinePoints[polylinePoints.length-1].y);
+                ctx.lineTo(tempMouseCoords.x, tempMouseCoords.y);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+            ctx.restore();
+        }
+
+        if (definingScale) {
+            ctx.save();
+            ctx.setTransform(viewScale, 0, 0, viewScale, viewOffsetX, viewOffsetY);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2 / viewScale;
+            ctx.setLineDash([6 / viewScale, 4 / viewScale]);
+            if (scalePointA) {
+                ctx.beginPath(); ctx.arc(scalePointA.x, scalePointA.y, 6 / viewScale, 0, 2*Math.PI); ctx.strokeStyle = 'yellow'; ctx.stroke();
+            }
+            if (scalePointA && scalePointB) {
+                ctx.beginPath(); ctx.moveTo(scalePointA.x, scalePointA.y); ctx.lineTo(scalePointB.x, scalePointB.y); ctx.strokeStyle = 'lime'; ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // Snap highlight
+        if (snapCandidate) {
+            ctx.save();
+            ctx.setTransform(viewScale, 0, 0, viewScale, viewOffsetX, viewOffsetY);
+            ctx.strokeStyle = '#ffcc00';
+            ctx.lineWidth = 2 / viewScale;
+            ctx.beginPath(); ctx.arc(snapCandidate.x, snapCandidate.y, 8 / viewScale, 0, 2*Math.PI); ctx.stroke();
+            ctx.restore();
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // ATUALIZA INTERFACE (lista de cabos, totais, botões)
+    // ----------------------------------------------------------------------
+    function refreshUI() {
+        // Escala display
+        if (scaleDefined) {
+            scaleDisplay.textContent = `📏 1px = ${(metersPerPixel * 100).toFixed(2)} cm`;
+            scaleDisplay.classList.add('defined');
+            defineScaleBtn.classList.remove('btn-warning');
+            defineScaleBtn.classList.add('btn-success');
+        } else {
+            scaleDisplay.textContent = '⚖️ Escala não definida';
+            scaleDisplay.classList.remove('defined');
+            defineScaleBtn.classList.remove('btn-success');
+            defineScaleBtn.classList.add('btn-warning');
+        }
+
+        // Cabo ativo card
+        const activeCable = cables.find(c => c.id === activeCableId);
+        if (activeCable) {
+            activeCableCard.innerHTML = `<span style="background:${activeCable.color}; width:16px;height:16px;border-radius:50%;"></span> ${activeCable.name} (ativo)`;
+        } else {
+            activeCableCard.innerHTML = '⚠ Selecione um cabo para medir';
+        }
+
+        // Lista de cabos
+        if (cables.length === 0) {
+            cableListContainer.innerHTML = '<div style="color:#888; text-align:center;">Nenhum cabo criado.</div>';
+        } else {
+            let html = '';
+            cables.forEach(c => {
+                const totalLen = c.segments.reduce((acc, s) => acc + Math.hypot(s.x2-s.x1, s.y2-s.y1), 0) * metersPerPixel;
+                html += `<div class="cable-item ${c.id === activeCableId ? 'active' : ''}" data-cable-id="${c.id}">
+                    <span class="cable-color" style="background:${c.color};"></span>
+                    <span class="cable-info">${c.name}</span>
+                    <span class="cable-length">${totalLen.toFixed(2)} m</span>
+                    <div class="cable-actions">
+                        <button data-edit="${c.id}">✏️</button>
+                        <button data-delete="${c.id}">🗑️</button>
+                    </div>
+                </div>`;
+            });
+            cableListContainer.innerHTML = html;
+        }
+
+        // Totais
+        let totalGeral = 0;
+        let lines = '';
+        cables.forEach(c => {
+            const total = c.segments.reduce((acc, s) => acc + Math.hypot(s.x2-s.x1, s.y2-s.y1), 0) * metersPerPixel;
+            totalGeral += total;
+            lines += `<div class="total-line"><span>${c.name}</span> <span>${total.toFixed(2)} m</span></div>`;
+        });
+        lines += '<hr>';
+        lines += `<div class="total-line"><strong>TOTAL GERAL</strong> <strong>${totalGeral.toFixed(2)} m</strong></div>`;
+        totalsPanel.innerHTML = lines;
+
+        // Botão modo medir
+        const canMeasure = img && scaleDefined && activeCableId;
+        toggleMeasureBtn.disabled = !canMeasure;
+        if (canMeasure) {
+            toggleMeasureBtn.classList.remove('btn-warning');
+            toggleMeasureBtn.classList.add(measuringActive ? 'btn-success' : 'btn-primary');
+            toggleMeasureBtn.innerHTML = measuringActive ? '⏹ Parar Medição' : '✏️ Modo Medir';
+        } else {
+            toggleMeasureBtn.innerHTML = '✏️ Modo Medir (bloqueado)';
+            toggleMeasureBtn.classList.add('btn-warning');
+            measuringActive = false;
+        }
+
+        // banners
+        if (measuringActive && activeCable) {
+            measureBanner.style.display = 'block';
+            measureBanner.textContent = `✏️ Medindo: ${activeCable.name}`;
+        } else {
+            measureBanner.style.display = 'none';
+        }
+        if (definingScale) {
+            scaleBanner.style.display = 'block';
+            scaleBanner.textContent = scaleStep === 1 ? 'Clique no ponto A' : 'Clique no ponto B';
+        } else {
+            scaleBanner.style.display = 'none';
+        }
+
+        draw();
+    }
+
+    // ----------------------------------------------------------------------
+    // PERSISTÊNCIA (localStorage)
+    // ----------------------------------------------------------------------
+    function saveToStorage() {
+        const state = {
+            cables: cables.map(c => ({
+                ...c,
+                segments: c.segments // já é serializável
+            })),
+            scaleDefined,
+            metersPerPixel,
+            activeCableId
+        };
+        localStorage.setItem('cablePlanner', JSON.stringify(state));
+    }
+
+    function loadFromStorage() {
+        const saved = localStorage.getItem('cablePlanner');
+        if (saved) {
+            try {
+                const state = JSON.parse(saved);
+                cables = state.cables || [];
+                scaleDefined = state.scaleDefined || false;
+                metersPerPixel = state.metersPerPixel || 1;
+                activeCableId = state.activeCableId || null;
+                // garantir ids únicos (caso não tenha, gera)
+            } catch (e) {}
+        }
+        refreshUI();
+    }
+
+    // ----------------------------------------------------------------------
+    // HISTÓRICO
+    // ----------------------------------------------------------------------
+    function pushHistory() {
+        if (ignoreHistoryPush) return;
+        const snapshot = {
+            cables: JSON.parse(JSON.stringify(cables)),
+            scaleDefined,
+            metersPerPixel,
+            activeCableId
+        };
+        historyPast.push(snapshot);
+        historyFuture = []; // limpa refazer
+    }
+
+    function undo() {
+        if (historyPast.length === 0) return;
+        const current = {
+            cables: JSON.parse(JSON.stringify(cables)),
+            scaleDefined,
+            metersPerPixel,
+            activeCableId
+        };
+        historyFuture.push(current);
+        const prev = historyPast.pop();
+        ignoreHistoryPush = true;
+        cables = prev.cables;
+        scaleDefined = prev.scaleDefined;
+        metersPerPixel = prev.metersPerPixel;
+        activeCableId = prev.activeCableId;
+        ignoreHistoryPush = false;
+        refreshUI();
+        saveToStorage();
+    }
+
+    function redo() {
+        if (historyFuture.length === 0) return;
+        const current = {
+            cables: JSON.parse(JSON.stringify(cables)),
+            scaleDefined,
+            metersPerPixel,
+            activeCableId
+        };
+        historyPast.push(current);
+        const next = historyFuture.pop();
+        ignoreHistoryPush = true;
+        cables = next.cables;
+        scaleDefined = next.scaleDefined;
+        metersPerPixel = next.metersPerPixel;
+        activeCableId = next.activeCableId;
+        ignoreHistoryPush = false;
+        refreshUI();
+        saveToStorage();
+    }
+
+    // ----------------------------------------------------------------------
+    // CRUD CABOS
+    // ----------------------------------------------------------------------
+        function generateId() {
+        return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+    }
+
+    function createCable(name, color) {
+        if (cables.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+            cableNameError.textContent = 'Já existe um cabo com esse nome.';
+            return false;
+        }
+        const newCable = {
+            id: generateId(),
+            name,
+            color,
+            segments: []
+        };
+        cables.push(newCable);
+        activeCableId = newCable.id;
+        pushHistory();
+        refreshUI();
+        saveToStorage();
+        return true;
+    }
+
+    function updateCable(id, newName, newColor) {
+        const cable = cables.find(c => c.id === id);
+        if (!cable) return false;
+        if (newName !== cable.name && cables.some(c => c.id !== id && c.name.toLowerCase() === newName.toLowerCase())) {
+            cableNameError.textContent = 'Nome já existe.';
+            return false;
+        }
+        cable.name = newName;
+        cable.color = newColor;
+        pushHistory();
+        refreshUI();
+        saveToStorage();
+        return true;
+    }
+
+    function deleteCable(id) {
+        const cable = cables.find(c => c.id === id);
+        if (!cable) return;
+        const segmentCount = cable.segments.length;
+        showConfirm(`Excluir "${cable.name}" apagará também ${segmentCount} segmento(s). Confirmar?`, () => {
+            cables = cables.filter(c => c.id !== id);
+            if (activeCableId === id) activeCableId = cables.length ? cables[0].id : null;
+            pushHistory();
+            refreshUI();
+            saveToStorage();
+        });
+    }
+
+    // ----------------------------------------------------------------------
+    // MODAL CONFIRM
+    // ----------------------------------------------------------------------
+    function showConfirm(msg, onConfirm) {
+        confirmMessage.textContent = msg;
+        confirmModal.classList.add('show');
+        confirmCallback = () => {
+            onConfirm();
+            confirmModal.classList.remove('show');
+        };
+    }
+
+    confirmOkBtn.addEventListener('click', () => {
+        if (confirmCallback) confirmCallback();
+    });
+    confirmCancelBtn.addEventListener('click', () => {
+        confirmModal.classList.remove('show');
+    });
+
+    // ----------------------------------------------------------------------
+    // EVENTOS DE CABOS (delegação)
+    // ----------------------------------------------------------------------
+    cableListContainer.addEventListener('click', (e) => {
+        const cableItem = e.target.closest('.cable-item');
+        if (cableItem && e.target.tagName !== 'BUTTON') {
+            const id = cableItem.dataset.cableId;
+            activeCableId = id;
+            refreshUI();
+            saveToStorage();
+        }
+        if (e.target.tagName === 'BUTTON') {
+            const btn = e.target;
+            const id = btn.dataset.edit || btn.dataset.delete;
+            if (!id) return;
+            if (btn.dataset.edit) {
+                // editar
+                const cable = cables.find(c => c.id === id);
+                if (cable) {
+                    document.getElementById('cableModalTitle').textContent = '✏️ Editar Cabo';
+                    cableNameInput.value = cable.name;
+                    cableColorInput.value = cable.color;
+                    cableModal.dataset.editId = id;
+                    cableNameError.textContent = '';
+                    cableModal.classList.add('show');
+                }
+            } else if (btn.dataset.delete) {
+                deleteCable(id);
+            }
+        }
+    });
+
+    // Novo cabo
+    document.getElementById('newCableBtn').addEventListener('click', () => {
+        document.getElementById('cableModalTitle').textContent = '➕ Novo Cabo';
+        cableNameInput.value = '';
+        cableColorInput.value = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');
+        delete cableModal.dataset.editId;
+        cableNameError.textContent = '';
+        cableModal.classList.add('show');
+    });
+
+    cancelCableBtn.addEventListener('click', () => {
+        cableModal.classList.remove('show');
+    });
+
+    saveCableBtn.addEventListener('click', () => {
+        const name = cableNameInput.value.trim();
+        if (!name) {
+            cableNameError.textContent = 'Nome obrigatório.';
+            return;
+        }
+        const color = cableColorInput.value;
+        const editId = cableModal.dataset.editId;
+        let success;
+        if (editId) {
+            success = updateCable(editId, name, color);
+        } else {
+            success = createCable(name, color);
+        }
+        if (success) {
+            cableModal.classList.remove('show');
+        }
+    });
+
+    // ----------------------------------------------------------------------
+    // UPLOAD DE IMAGEM
+    // ----------------------------------------------------------------------
+    function handleImageUpload(file) {
+        if (!file.type.startsWith('image/')) return;
+        if (img && cables.length > 0) {
+            showConfirm('Carregar nova imagem apagará todas as medições. Continuar?', () => {
+                loadImage(file);
+            });
+        } else {
+            loadImage(file);
+        }
+    }
+
+    function loadImage(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const newImg = new Image();
+            newImg.onload = () => {
+                img = newImg;
+                imgNaturalWidth = newImg.naturalWidth;
+                imgNaturalHeight = newImg.naturalHeight;
+                cables = [];              // limpa medições
+                scaleDefined = false;
+                activeCableId = null;
+                measuringActive = false;
+                polylinePoints = [];
+                canvasPlaceholder.style.display = 'none';
+                fitImageToCanvas();
+                pushHistory();
+                refreshUI();
+                saveToStorage();
+            };
+            newImg.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    uploadBtn.addEventListener('click', () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/jpeg,image/png,image/webp';
+        input.onchange = (e) => {
+            const file = e.target.files[0];
+            if (file) handleImageUpload(file);
+        };
+        input.click();
+    });
+
+    // Drag & drop
+    canvas.addEventListener('dragover', (e) => e.preventDefault());
+    canvas.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer.files[0];
+        if (file) handleImageUpload(file);
+    });
+
+    // ----------------------------------------------------------------------
+    // DEFINIÇÃO DE ESCALA
+    // ----------------------------------------------------------------------
+    defineScaleBtn.addEventListener('click', () => {
+        if (!img) { alert('Carregue uma imagem primeiro.'); return; }
+        if (cables.length > 0 && scaleDefined) {
+            showConfirm('Redefinir a escala alterará os valores de todas as medições. Continuar?', startScaleDefinition);
+        } else {
+            startScaleDefinition();
+        }
+    });
+
+    function startScaleDefinition() {
+        definingScale = true;
+        scaleStep = 1;
+        scalePointA = null; scalePointB = null;
+        refreshUI();
+    }
+
+    function cancelScaleDefinition() {
+        definingScale = false;
+        scaleStep = 0;
+        refreshUI();
+    }
+
+    canvas.addEventListener('click', (e) => {
+        if (definingScale) {
+            const rect = canvas.getBoundingClientRect();
+            const sx = e.clientX - rect.left;
+            const sy = e.clientY - rect.top;
+            const imgPt = screenToImage(sx, sy);
+            if (scaleStep === 1) {
+                scalePointA = imgPt;
+                scaleStep = 2;
+            } else if (scaleStep === 2) {
+                scalePointB = imgPt;
+                // abre modal
+                scaleModal.classList.add('show');
+            }
+            refreshUI();
+            return;
+        }
+
+        // Modo medição
+        if (measuringActive && activeCableId) {
+            const rect = canvas.getBoundingClientRect();
+            const sx = e.clientX - rect.left;
+            const sy = e.clientY - rect.top;
+            const imgPt = snapCandidate ? { x: snapCandidate.x, y: snapCandidate.y } : screenToImage(sx, sy);
+
+            if (polylinePoints.length === 0) {
+                polylinePoints.push(imgPt);
+            } else {
+                // adiciona segmento
+                const last = polylinePoints[polylinePoints.length-1];
+                const newSeg = {
+                    id: generateId(),
+                    x1: last.x,
+                    y1: last.y,
+                    x2: imgPt.x,
+                    y2: imgPt.y
+                };
+                const cable = cables.find(c => c.id === activeCableId);
+                if (cable) cable.segments.push(newSeg);
+                polylinePoints.push(imgPt);
+            }
+            draw();
+        }
+    });
+
+    canvas.addEventListener('dblclick', (e) => {
+        if (measuringActive && polylinePoints.length >= 2) {
+            finalizePolyline();
+        }
+    });
+
+    function finalizePolyline() {
+        if (polylinePoints.length < 2) {
+            polylinePoints = [];
+            return;
+        }
+        // já salvos aos poucos, só limpar
+        polylinePoints = [];
+        pushHistory();
+        saveToStorage();
+        refreshUI();
+    }
+
+    function cancelPolyline() {
+        // descarta último segmento adicionado?
+        if (polylinePoints.length > 0 && activeCableId) {
+            const cable = cables.find(c => c.id === activeCableId);
+            if (cable) {
+                const toRemove = cable.segments.length - (polylinePoints.length - 1);
+                if (toRemove >= 0) cable.segments.splice(toRemove, polylinePoints.length - 1);
+            }
+        }
+        polylinePoints = [];
+        refreshUI();
+    }
+
+    // mouse move para linha fantasma e snap
+    canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const imgPt = screenToImage(sx, sy);
+        tempMouseCoords = imgPt;
+
+        // snap
+        snapCandidate = null;
+        if (measuringActive) {
+            const threshold = 12 / viewScale; // em imagem pixels
+            for (let cable of cables) {
+                for (let seg of cable.segments) {
+                    const d1 = Math.hypot(imgPt.x - seg.x1, imgPt.y - seg.y1);
+                    if (d1 < threshold) { snapCandidate = { x: seg.x1, y: seg.y1 }; break; }
+                    const d2 = Math.hypot(imgPt.x - seg.x2, imgPt.y - seg.y2);
+                    if (d2 < threshold) { snapCandidate = { x: seg.x2, y: seg.y2 }; break; }
+                }
+            }
+        }
+        draw();
+    });
+
+    // ----------------------------------------------------------------------
+    // ZOOM / PAN
+    // ----------------------------------------------------------------------
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        const delta = e.deltaY > 0 ? 0.9 : 1.1;
+        const newScale = viewScale * delta;
+        if (newScale < 0.1 * viewScale || newScale > 8 * viewScale) return;
+
+        // zoom em relação ao mouse
+        const imgPt = screenToImage(mouseX, mouseY);
+        viewScale = newScale;
+        const newScreen = imageToScreen(imgPt.x, imgPt.y);
+        viewOffsetX += mouseX - newScreen.x;
+        viewOffsetY += mouseY - newScreen.y;
+        draw();
+    });
+
+    resetViewBtn.addEventListener('click', () => {
+        if (img) fitImageToCanvas();
+    });
+
+    // Pan com espaço
+    window.addEventListener('keydown', (e) => {
+        if (e.key === ' ' && !spacePressed) {
+            spacePressed = true;
+            canvas.style.cursor = 'grab';
+        }
+        // atalhos
+        if (e.ctrlKey && e.key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+        if (e.ctrlKey && e.key === 'y') { e.preventDefault(); redo(); }
+        if (e.ctrlKey && e.shiftKey && e.key === 'Z') { e.preventDefault(); redo(); }
+        if (e.key === 'Escape') {
+            if (definingScale) cancelScaleDefinition();
+            else if (measuringActive && polylinePoints.length > 0) cancelPolyline();
+            else if (measuringActive) measuringActive = false;
+        }
+        if (e.key === 'Enter' && measuringActive && polylinePoints.length > 0) finalizePolyline();
+        if (e.key === '0' && !e.ctrlKey) resetViewBtn.click();
+    });
+
+    window.addEventListener('keyup', (e) => {
+        if (e.key === ' ') {
+            spacePressed = false;
+            canvas.style.cursor = measuringActive ? 'crosshair' : 'default';
+        }
+    });
+
+    canvas.addEventListener('mousedown', (e) => {
+        if (spacePressed || e.button === 1) {
+            isPanning = true;
+            panStart = { x: e.clientX, y: e.clientY };
+            canvas.style.cursor = 'grabbing';
+        }
+    });
+    canvas.addEventListener('mousemove', (e) => {
+        if (isPanning) {
+            const dx = e.clientX - panStart.x;
+            const dy = e.clientY - panStart.y;
+            viewOffsetX += dx;
+            viewOffsetY += dy;
+            panStart = { x: e.clientX, y: e.clientY };
+            draw();
+        }
+    });
+    canvas.addEventListener('mouseup', () => { isPanning = false; canvas.style.cursor = spacePressed ? 'grab' : (measuringActive ? 'crosshair' : 'default'); });
+    canvas.addEventListener('mouseleave', () => { isPanning = false; });
+
+    // ----------------------------------------------------------------------
+    // TOGGLE MEDIR
+    // ----------------------------------------------------------------------
+    toggleMeasureBtn.addEventListener('click', () => {
+        if (!img || !scaleDefined || !activeCableId) return;
+        measuringActive = !measuringActive;
+        if (!measuringActive) polylinePoints = [];
+        canvas.style.cursor = measuringActive ? 'crosshair' : 'default';
+        refreshUI();
+    });
+
+    // ----------------------------------------------------------------------
+    // MODAL ESCALA
+    // ----------------------------------------------------------------------
+    confirmScaleBtn.addEventListener('click', () => {
+        if (!scalePointA || !scalePointB) return;
+        const distPx = Math.hypot(scalePointB.x - scalePointA.x, scalePointB.y - scalePointA.y);
+        let real = parseFloat(realDistanceInput.value);
+        if (realUnitSelect.value === 'cm') real = real / 100;
+        metersPerPixel = real / distPx;
+        scaleDefined = true;
+        definingScale = false;
+        scaleModal.classList.remove('show');
+        pushHistory();
+        saveToStorage();
+        refreshUI();
+    });
+
+    cancelScaleBtn.addEventListener('click', () => {
+        scaleModal.classList.remove('show');
+        cancelScaleDefinition();
+    });
+
+    // ----------------------------------------------------------------------
+    // EXPORTAR
+    // ----------------------------------------------------------------------
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        let csv = 'Cabo,Cor (hex),Segmento Nº,Comprimento (m),X1,Y1,X2,Y2\n';
+        cables.forEach(c => {
+            c.segments.forEach((s, idx) => {
+                const comp = Math.hypot(s.x2-s.x1, s.y2-s.y1) * metersPerPixel;
+                csv += `"${c.name}",${c.color},${idx+1},${comp.toFixed(3)},${s.x1.toFixed(2)},${s.y1.toFixed(2)},${s.x2.toFixed(2)},${s.y2.toFixed(2)}\n`;
+            });
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cabeamento_${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+    });
+
+    document.getElementById('exportPngBtn').addEventListener('click', () => {
+        if (!img) return;
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = img.naturalWidth;
+        offCanvas.height = img.naturalHeight;
+        const offCtx = offCanvas.getContext('2d');
+        offCtx.drawImage(img, 0, 0);
+        // desenha segmentos
+        cables.forEach(c => {
+            offCtx.strokeStyle = c.color;
+            offCtx.fillStyle = c.color;
+            offCtx.lineWidth = 2;
+            c.segments.forEach(s => {
+                offCtx.beginPath(); offCtx.moveTo(s.x1, s.y1); offCtx.lineTo(s.x2, s.y2); offCtx.stroke();
+                offCtx.beginPath(); offCtx.arc(s.x1, s.y1, 3, 0, 2*Math.PI); offCtx.fill();
+                offCtx.beginPath(); offCtx.arc(s.x2, s.y2, 3, 0, 2*Math.PI); offCtx.fill();
+                const mx = (s.x1+s.x2)/2, my = (s.y1+s.y2)/2;
+                offCtx.font = 'bold 11px "Segoe UI"';
+                offCtx.fillStyle = c.color + 'CC';
+                const text = (Math.hypot(s.x2-s.x1, s.y2-s.y1) * metersPerPixel).toFixed(2) + ' m';
+                const metrics = offCtx.measureText(text);
+                offCtx.fillRect(mx - metrics.width/2 - 2, my - 8, metrics.width + 4, 16);
+                offCtx.fillStyle = 'white';
+                offCtx.fillText(text, mx - metrics.width/2, my + 4);
+            });
+        });
+        const a = document.createElement('a');
+        a.href = offCanvas.toDataURL('image/png');
+        a.download = `planta_cabeamento_${new Date().toISOString().slice(0,10)}.png`;
+        a.click();
+    });
+
+    // Limpar tudo
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+        showConfirm('Apagar todos os cabos e medições? A imagem e a escala serão mantidas.', () => {
+            cables = [];
+            activeCableId = null;
+            pushHistory();
+            refreshUI();
+            saveToStorage();
+        });
+    });
+
+    // Inicialização
+    window.addEventListener('resize', () => { resizeCanvas(); });
+    loadFromStorage();
+    resizeCanvas();
+})();
+</script>
+</body>
+</html>

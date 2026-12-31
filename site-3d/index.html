@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNES Universidade — tecnologia, gestão e inovação</title>
+  <meta name="description" content="Conheça a UNES por dentro: tour 3D do prédio, cursos de tecnologia e gestão, ingresso e Área do Aluno.">
+  <meta name="theme-color" content="#1f2e5e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..1000&display=swap">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="largura topo-linha">
+    <a class="marca" href="#inicio"><img src="img/logo-unes.png" alt="UNES Universidade" width="99" height="46"></a>
+    <button class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Seções do site">
+      <a href="#predio">O prédio</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#sobre">A UNES</a>
+      <a href="#ingresso">Ingresso</a>
+      <a href="#contato">Contato</a>
+      <a class="botao botao-marinho" href="login.html">Área do Aluno</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ============================================================ HERO = MAQUETE AO VIVO -->
+  <section class="palco" id="inicio" aria-label="Maquete 3D da UNES">
+    <div class="maquete" id="maquete">
+      <div class="maquete-carregando" id="carregando"><span>Montando o prédio…</span></div>
+    </div>
+
+    <div class="palco-texto">
+      <h1>A faculdade que você visita antes de entrar.</h1>
+      <p>Gire o prédio, entre nos laboratórios e veja cada sala da UNES em 3D, montada a partir das plantas reais, parede por parede.</p>
+      <div class="acoes">
+        <button class="botao botao-sinal" id="explorar" type="button">Explorar o prédio em 3D</button>
+        <a class="botao botao-vazado" href="#cursos">Ver cursos</a>
+      </div>
+      <p class="dica">Dá para caminhar por dentro, como num jogo.</p>
+    </div>
+
+    <!-- painel do tour (aparece no modo explorar) -->
+    <div class="tour" id="tour" hidden>
+      <div class="tour-topo">
+        <button class="botao botao-claro" id="sairTour" type="button">Sair do tour</button>
+        <p class="tour-titulo" id="tourTitulo">Prédio inteiro</p>
+      </div>
+
+      <aside class="sala-cartao" id="salaCartao" hidden aria-live="polite">
+        <button class="fechar" id="fecharSala" type="button" aria-label="Fechar">×</button>
+        <p class="sala-andar" id="salaAndar"></p>
+        <h2 id="salaNome"></h2>
+        <p id="salaDescricao"></p>
+        <dl class="sala-dados" id="salaDados"></dl>
+        <button class="botao botao-marinho" id="andarAqui" type="button">Caminhar até aqui</button>
+      </aside>
+
+      <div class="rede-legenda" id="redeLegenda" hidden>
+        <p><i class="bolinha wifi"></i><b id="nWifi"></b> pontos de Wi-Fi</p>
+        <p><i class="bolinha cam"></i><b id="nCam"></b> câmeras</p>
+        <p><i class="bolinha pc"></i><b id="nPc"></b> computadores</p>
+      </div>
+
+      <div class="doca" id="doca">
+        <div class="doca-grupo" role="group" aria-label="Andar">
+          <span class="doca-rotulo">Andar</span>
+          <div class="segmento" id="segAndar">
+            <button type="button" data-andar="" aria-pressed="true">Todos</button>
+            <button type="button" data-andar="0" aria-pressed="false">Térreo</button>
+            <button type="button" data-andar="1" aria-pressed="false">1º</button>
+            <button type="button" data-andar="2" aria-pressed="false">2º</button>
+            <button type="button" data-andar="3" aria-pressed="false">3º</button>
+          </div>
+        </div>
+        <div class="doca-grupo" role="group" aria-label="Vista">
+          <span class="doca-rotulo">Vista</span>
+          <div class="segmento" id="segVista">
+            <button type="button" data-vista="fachada">Fachada</button>
+            <button type="button" data-vista="aerea">De cima</button>
+            <button type="button" data-vista="patio">Pátio</button>
+            <button type="button" data-vista="escada">Fundos</button>
+          </div>
+        </div>
+        <label class="doca-grupo doca-faixa">
+          <span class="doca-rotulo">Hora do dia <output id="horaTexto">09:30</output></span>
+          <input type="range" id="hora" min="6" max="21" step="0.25" value="9.5">
+        </label>
+        <label class="doca-grupo doca-faixa">
+          <span class="doca-rotulo">Separar andares</span>
+          <input type="range" id="explodir" min="0" max="1" step="0.01" value="0">
+        </label>
+        <div class="doca-grupo doca-chaves">
+          <button type="button" class="chave" id="raioX" aria-pressed="false">Ver por dentro</button>
+          <button type="button" class="chave" id="rede" aria-pressed="false">Rede e câmeras</button>
+          <button type="button" class="botao botao-sinal" id="caminhar">Caminhar</button>
+        </div>
+      </div>
+
+      <div class="hud" id="hud" hidden>
+        <div class="mira" aria-hidden="true"></div>
+        <div class="hud-info">
+          <b id="hudAndar">Térreo</b>
+          <span class="so-mouse"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> andar, mouse olha, <kbd>Shift</kbd> corre, <kbd>R</kbd>/<kbd>F</kbd> sobe e desce, <kbd>Esc</kbd> sai</span>
+          <span class="so-toque">Arraste à esquerda para andar e à direita para olhar</span>
+        </div>
+        <div class="hud-botoes">
+          <button type="button" class="botao botao-claro" id="subir">Subir</button>
+          <button type="button" class="botao botao-claro" id="descer">Descer</button>
+          <button type="button" class="botao botao-claro" id="pararCaminhada">Parar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ DIRETÓRIO DE ANDARES -->
+  <section class="secao diretorio-secao" id="predio">
+    <div class="largura diretorio-grade">
+      <div class="diretorio-intro">
+        <h2>Andar por andar</h2>
+        <p>Como o painel do hall de entrada: cada andar, o que tem nele e um atalho para vê-lo na maquete.</p>
+        <dl class="medidas" id="medidas">
+          <div><dt>computadores em rede</dt><dd data-conta="computadores">132</dd></div>
+          <div><dt>pontos de Wi-Fi</dt><dd data-conta="wifi">9</dd></div>
+          <div><dt>câmeras de segurança</dt><dd data-conta="cameras">28</dd></div>
+          <div><dt>m² construídos</dt><dd data-conta="area">1.751</dd></div>
+        </dl>
+        <p class="nota">Números contados nas plantas baixas usadas para montar a maquete.</p>
+      </div>
+
+      <ol class="diretorio" reversed>
+        <li>
+          <span class="numero" aria-hidden="true">3</span>
+          <div>
+            <h3>3º andar</h3>
+            <p>Sala dos alunos, refeitório e pátio descoberto com deck.</p>
+          </div>
+          <div class="diretorio-acoes">
+            <button type="button" class="link-forte" data-ver-andar="3">Ver no 3D</button>
+            <button type="button" class="link-fraco" data-planta="andar3">Planta</button>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">2</span>
+          <div>
+            <h3>2º andar</h3>
+            <p>Coordenação de cursos e seis salas de aula.</p>
+          </div>
+          <div class="diretorio-acoes">
+            <button type="button" class="link-forte" data-ver-andar="2">Ver no 3D</button>
+            <button type="button" class="link-fraco" data-planta="andar2">Planta</button>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">1</span>
+          <div>
+            <h3>1º andar</h3>
+            <p>Laboratórios I a IV, sala de redes, duas salas multiuso e duas salas de aula.</p>
+          </div>
+          <div class="diretorio-acoes">
+            <button type="button" class="link-forte" data-ver-andar="1">Ver no 3D</button>
+            <button type="button" class="link-fraco" data-planta="andar1">Planta</button>
+          </div>
+        </li>
+        <li>
+          <span class="numero" aria-hidden="true">T</span>
+          <div>
+            <h3>Térreo</h3>
+            <p>Secretaria, financeiro, sala dos professores, sala do servidor e auditório com 294 lugares.</p>
+          </div>
+          <div class="diretorio-acoes">
+            <button type="button" class="link-forte" data-ver-andar="0">Ver no 3D</button>
+            <button type="button" class="link-fraco" data-planta="terreo">Planta</button>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <dialog class="planta-dialogo" id="plantaDialogo">
+    <form method="dialog"><button class="fechar" aria-label="Fechar planta">×</button></form>
+    <img id="plantaImg" src="img/planta-terreo.png" alt="" width="999" height="1258">
+    <p id="plantaLegenda"></p>
+  </dialog>
+
+  <!-- ============================================================ CURSOS -->
+  <section class="secao" id="cursos">
+    <div class="largura">
+      <div class="cabeca-secao">
+        <h2>Cursos de graduação</h2>
+        <p>Turmas noturnas, laboratórios no 1º andar e professores que trabalham na área. Toque num curso para ver o que você vai aprender.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar cursos">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="Tecnólogo" aria-pressed="false">Tecnólogo</button>
+        <button type="button" data-filtro="Bacharelado" aria-pressed="false">Bacharelado</button>
+      </div>
+      <div class="cursos" id="listaCursos">
+        <p class="carregando">Carregando cursos…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ A UNES -->
+  <section class="secao secao-concreto" id="sobre">
+    <div class="largura sobre">
+      <figure class="sobre-foto">
+        <img src="img/fachada.jpg" alt="Fachada da UNES: prédio de quatro andares com painel azul e a logo da universidade, rampa de acesso e calçada" width="1469" height="979" loading="lazy">
+        <figcaption>A fachada sul, com a rampa acessível e a entrada principal.</figcaption>
+      </figure>
+      <div class="sobre-texto">
+        <h2>Nascemos para ampliar o acesso a um ensino superior de qualidade.</h2>
+        <p>Desde os primeiros anos, a UNES adotou uma proposta pedagógica alinhada às demandas do mercado e às mudanças da tecnologia. Com o tempo vieram novos cursos, projetos de extensão e parcerias com empresas, aproximando a sala de aula do mundo profissional.</p>
+        <div class="declaracoes">
+          <div>
+            <h3>Missão</h3>
+            <p>Promover educação superior de qualidade, formando profissionais competentes, éticos e inovadores, capazes de atuar de forma crítica e responsável no desenvolvimento tecnológico e social.</p>
+          </div>
+          <div>
+            <h3>Visão</h3>
+            <p>Ser referência no ensino superior, especialmente em tecnologia e inovação, pela excelência acadêmica, pelo compromisso social e pela formação integral dos estudantes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="largura">
+      <h3 class="valores-titulo">No que acreditamos</h3>
+      <ul class="valores">
+        <li><b>Ética e responsabilidade.</b> Integridade em todas as relações acadêmicas e profissionais.</li>
+        <li><b>Inovação.</b> Novas tecnologias, metodologias e soluções criativas.</li>
+        <li><b>Qualidade no ensino.</b> Excelência nos processos de ensino e aprendizagem.</li>
+        <li><b>Inclusão e diversidade.</b> Valorizar as diferenças e promover igualdade de oportunidades.</li>
+        <li><b>Compromisso social.</b> Contribuir com a sociedade por meio do conhecimento.</li>
+        <li><b>Aprendizagem contínua.</b> Atualização constante ao longo de toda a vida profissional.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ INGRESSO -->
+  <section class="secao" id="ingresso">
+    <div class="largura ingresso">
+      <div>
+        <h2>Como entrar na UNES</h2>
+        <ol class="passos">
+          <li><h3>Faça a inscrição</h3><p>Preencha o formulário ao lado. Não tem taxa.</p></li>
+          <li><h3>Escolha a forma de ingresso</h3><p>Prova online agendada, nota do ENEM (a partir de 2015) ou transferência de outra faculdade.</p></li>
+          <li><h3>Receba o resultado</h3><p>Em até 3 dias úteis, por e-mail e WhatsApp.</p></li>
+          <li><h3>Faça a matrícula</h3><p>Na secretaria, no térreo, com documento de identidade, CPF e histórico do ensino médio.</p></li>
+        </ol>
+      </div>
+
+      <form class="inscricao" id="inscricao" novalidate>
+        <h3>Inscrição</h3>
+        <div id="inscricaoAviso" class="aviso" hidden role="status"></div>
+        <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="name" required></label>
+        <div class="campos-lado">
+          <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+          <label class="campo"><span>WhatsApp</span><input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(31) 9 0000-0000"></label>
+        </div>
+        <label class="campo"><span>Curso</span><select name="curso" id="cursoSelect" required><option value="">Escolha um curso</option></select></label>
+        <fieldset class="campo opcoes">
+          <legend>Forma de ingresso</legend>
+          <label><input type="radio" name="forma" value="Prova online" checked> Prova online</label>
+          <label><input type="radio" name="forma" value="Nota do ENEM"> Nota do ENEM</label>
+          <label><input type="radio" name="forma" value="Transferência"> Transferência</label>
+        </fieldset>
+        <button class="botao botao-marinho" type="submit">Enviar inscrição</button>
+        <p class="nota">O envio abre o seu e-mail com a inscrição pronta para a secretaria.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================ ÁREA DO ALUNO -->
+  <section class="aluno-faixa">
+    <svg class="trilhas" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-width="10"><path d="M60 300V170L40 150V94"/><path d="M120 300V62"/><path d="M180 300V150l20-20v-28"/><path d="M250 300V200l-20-20v-38"/><path d="M320 300V112"/></g>
+      <g stroke-width="8"><circle cx="40" cy="80" r="13"/><circle cx="120" cy="48" r="13"/><circle cx="200" cy="88" r="13"/><circle cx="230" cy="128" r="13"/><circle cx="320" cy="98" r="13"/></g>
+    </svg>
+    <div class="largura aluno-grade">
+      <div>
+        <h2>Já é aluno? Suas notas estão a um clique.</h2>
+        <p>Entre com o RA e a senha da secretaria para ver notas por avaliação, média, frequência aula a aula e histórico. Os dados são os mesmos que os professores lançam no sistema da faculdade, e o app Android mostra tudo no celular.</p>
+      </div>
+      <div class="aluno-acoes">
+        <a class="botao botao-sinal" href="login.html">Entrar na Área do Aluno</a>
+        <p>Esqueceu a senha? A secretaria troca na hora.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ PERGUNTAS -->
+  <section class="secao" id="perguntas">
+    <div class="largura perguntas">
+      <h2>Perguntas frequentes</h2>
+      <div>
+        <details><summary>Preciso fazer prova para entrar?</summary><p>Não necessariamente. Se você fez o ENEM a partir de 2015, pode usar a nota. Quem preferir faz uma prova online, com redação, no dia e horário que escolher.</p></details>
+        <details><summary>As aulas práticas são no laboratório?</summary><p>Sim. Os quatro laboratórios do 1º andar têm um computador por aluno, e a sala de redes tem bancada própria para montar e configurar redes de verdade.</p></details>
+        <details><summary>O prédio é acessível?</summary><p>Tem rampa na entrada principal, piso tátil, elevador em todos os andares e banheiros em todos os pavimentos.</p></details>
+        <details><summary>Como consulto minhas notas e faltas?</summary><p>Na Área do Aluno, aqui no site ou no app Android. O login é o seu RA, e a senha inicial é entregue pela secretaria na matrícula.</p></details>
+        <details><summary>Dá para visitar a faculdade antes de me matricular?</summary><p>Dá, de duas formas: pelo tour 3D no topo desta página ou pessoalmente, agendando com a secretaria.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" id="contato">
+  <div class="largura rodape-grade">
+    <div>
+      <img src="img/logo-unes-branca.png" alt="UNES Universidade" width="112" height="52">
+      <p>Ensino superior em tecnologia, gestão e inovação.</p>
+    </div>
+    <div>
+      <h4>Secretaria acadêmica</h4>
+      <a href="mailto:secretaria@unes.edu.br">secretaria@unes.edu.br</a>
+      <p>Térreo, ao lado da entrada principal.<br>Segunda a sexta, das 8h às 21h.</p>
+    </div>
+    <div>
+      <h4>Atalhos</h4>
+      <a href="login.html">Área do Aluno</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#ingresso">Inscrição</a>
+      <button type="button" class="link-rodape" data-ver-andar="">Tour 3D</button>
+    </div>
+    <p class="credito">© <span id="ano">2026</span> UNES Universidade. Projeto acadêmico, instituição fictícia.</p>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
