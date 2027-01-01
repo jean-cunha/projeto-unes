@@ -1,6 +1,6 @@
 # UNES: projeto de curso
 
-Projeto acadêmico completo para a UNES, uma faculdade **fictícia**: a rede e a infraestrutura do prédio, o sistema acadêmico, a Área do Aluno e um modelo 3D do campus feito a partir das plantas.
+Projeto acadêmico completo para a UNES, uma faculdade **fictícia**: a rede e a infraestrutura do prédio, o sistema acadêmico, a Área do Aluno e um modelo 3D do campus feito a partir das plantas. Trabalho feito em equipe.
 
 ![Página inicial com o prédio em 3D](docs/imagens/site-3d.jpg)
 

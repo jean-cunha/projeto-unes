@@ -1,6 +1,6 @@
 # Plano de testes do portal UNES (site publicado na Vercel + Supabase)
 
-Executado em 04/12/2026 contra https://faculdadeunes-six.vercel.app (commit de19764).
+Executado em 04/12/2026 contra https://faculdadeunes-six.vercel.app.
 
 | # | Teste | Esperado | Resultado |
 |---|-------|----------|-----------|
